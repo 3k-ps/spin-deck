@@ -1,5 +1,5 @@
 'use strict';
-/* As 4 rádios no ar. As faixas ficam em faixas.js, na mesma ordem de id. */
+/* As 7 rádios no ar. As faixas ficam em faixas.js, na mesma ordem de id. */
 const ESTACOES=[
  {id:'boleto',name:'BOLETO BEATS',f:'92.1',genre:'Lo-fi e chillhop',slogan:'Batida mansa, fatura brava.',
   desc:'Lo-fi empoeirado para estudar, trabalhar ou encarar o boleto sem abrir.',mood:'Sono competitivo',
@@ -52,5 +52,44 @@ const ESTACOES=[
    ["@pedagio.emocional", "Paga e não passa", "Saí para comprar pão às 23h. São 4h e estou em outro estado, sem pão."],
    ["@banco.de.couro.falso", "Descascando desde a entrega", "Coloquei no último volume para parecer rico. O manobrista riu e devolveu a chave."]],
   comerciais:[['comerciais/marginal-fm.mp3','Sedã Ego'],['comerciais/marginal-talvez-3.mp3','Seguradora Talvez'],['comerciais/marginal-sufoco-3.mp3','Residencial Sufoco']],espectro:['#1b2a5c','#5a6fd6','#b95fb4','#ef7a55'],pal:['#16213b','#ef7a55','#8fa6d8'],
-  motif:'<circle cx="50" cy="42" r="28" fill="B"/><path fill="A" d="M0 40h100v2H0zM0 47h100v3H0zM0 55h100v4H0zM0 64h100v36H0z"/><path stroke="C" stroke-width="1.200" d="M50 64L0 92M50 64l50 28M50 64v36M50 64L22 100M50 64l28 36M0 70h100M0 79h100"/><path fill="C" d="M8 64V44h7v20zM19 64V34h7v30zM74 64V38h7v26zM85 64V48h7v16z"/>'}
+  motif:'<circle cx="50" cy="42" r="28" fill="B"/><path fill="A" d="M0 40h100v2H0zM0 47h100v3H0zM0 55h100v4H0zM0 64h100v36H0z"/><path stroke="C" stroke-width="1.200" d="M50 64L0 92M50 64l50 28M50 64v36M50 64L22 100M50 64l28 36M0 70h100M0 79h100"/><path fill="C" d="M8 64V44h7v20zM19 64V34h7v30zM74 64V38h7v26zM85 64V48h7v16z"/>'},
+ {id:'corre',name:'CORRE FM',f:'89.9',genre:'Rap e hip-hop',slogan:'Acorde cedo. Continue sem dinheiro.',
+  desc:'Rima, grave e batida seca para quem tem três empregos e nenhum décimo terceiro.',mood:'Foco com gastrite',
+  host:"MC Planilha",bio:"Rima prazo com cansaço. Lançou dois discos, três aplicativos e um boleto no nome da mãe.",
+  grid:['04h Clube dos Exaustos','11h Marmita com Grave','18h Baldeação','22h Hora Extra Grátis'],
+  ficha:{"estilos": ["Rap", "Boom bap", "Hip-hop de baldeação"], "hora": "Às 4h da manhã, porque alguém na internet disse que funciona.", "publico": "14.300 donos do próprio negócio, funcionários de todo mundo.", "sede": "Último banco do ônibus, do lado que bate sol.", "bula": "Não confundir propósito com pressão alta. Beba água e cobre o cliente."},
+  recados:[
+   ["@mei.de.mim.mesmo", "Chefe tóxico e funcionário do mês", "Pedi demissão para trabalhar para mim. Meu patrão é horrível e mora comigo."],
+   ["@acordei.as.4", "Dormiu às 3h40", "Fiz tudo que o vídeo mandou: banho gelado, meta e foco. Fiquei gripado com foco."],
+   ["@freela.eterno", "Recebe em 90 dias úteis", "O grave bateu tão forte que o cliente respondeu. Disse que não recebeu a nota."],
+   ["@tres.empregos", "Procurando o quarto para descansar", "Ouço no caminho do primeiro para o segundo. No terceiro eu só choro."],
+   ["@rima.pobre", "O resto também", "Mandei minha letra para a rádio. Devolveram com a correção e um panfleto de curso técnico."]],
+  comerciais:[['comerciais/corre-sevira.mp3','Se Vira, o app de entregas'],['comerciais/corre-penhora.mp3','Tênis Penhora'],['comerciais/corre-enfim.mp3','Plano Funerário Enfim']],espectro:['#161616','#2f62d9','#f08a24','#f4cf2b'],pal:['#f4cf2b','#161616','#2f62d9'],
+  motif:'<path fill="none" stroke="B" stroke-width="6" stroke-linejoin="round" d="M34 28V13h32v15"/><path fill="B" d="M12 27h76v46H12z"/><circle cx="31" cy="53" r="14" fill="C"/><circle cx="31" cy="53" r="5" fill="A"/><circle cx="69" cy="53" r="14" fill="C"/><circle cx="69" cy="53" r="5" fill="A"/><path fill="A" d="M20 33h28v4H20zM54 32h6v6h-6zM64 32h6v6h-6zM74 32h6v6h-6z"/>'},
+ {id:'suvaco',name:'SUVACO SOUL',f:'95.7',genre:'Funk, soul e disco',slogan:'Groove quente, desodorante vencido.',
+  desc:'Baixo gordo, metal brilhando e gente suando com dignidade na pista.',mood:'Sensualidade com câimbra',
+  host:"Toninho Poliéster",bio:"Dança desde 1977 com a mesma camisa. Ela já sabe os passos e às vezes vai sem ele.",
+  grid:['10h Faxina Dançante','17h Aquece, Quadril','21h Pista Molhada','02h Última Lenta'],
+  ficha:{"estilos": ["Funk", "Soul", "Disco de salão sem alvará"], "hora": "Sábado à noite, antes de o joelho perceber.", "publico": "7.077 dançarinos e 1 fisioterapeuta de plantão.", "sede": "Salão de festas do condomínio, reservado no nome do falecido.", "bula": "Não levantar os dois braços em ambiente fechado. Alongue antes do refrão."},
+  recados:[
+   ["@quadril.de.titanio", "Prótese nova, passos antigos", "Desci até o chão na segunda música. Estou ditando este recado de lá."],
+   ["@poliester.puro", "Não chega perto de vela", "Minha camisa grudou em mim, em você e na parede. Que noite."],
+   ["@viuva.do.tanguinho", "Já enterrou três pares", "Dancei tanto que o inquilino de baixo se mudou. O de cima também, por precaução."],
+   ["@pista.molhada", "Não era água", "Escorreguei no refrão e virou passo. Hoje dou aula disso."],
+   ["@globo.espelhado", "Gira, gira e não resolve nada", "Coloquei para a faxina render. A casa continua suja, mas agora ela me respeita."]],
+  comerciais:[['comerciais/suvaco-tregua.mp3','Desodorante Trégua'],['comerciais/suvaco-faisca.mp3','Motel Faísca'],['comerciais/suvaco-repuxa.mp3','Clínica Repuxa']],espectro:['#5b1f4c','#b0307a','#ef6f8e','#f7bf45'],pal:['#5b1f4c','#f7bf45','#ef6f8e'],
+  motif:'<path stroke="B" stroke-width="3" d="M50 0v14"/><path fill="B" d="M43 10h14v7H43z"/><circle cx="50" cy="46" r="31" fill="C"/><path fill="B" d="M35 26h13v9H31zM52 35h15v10H52zM21 47h13v10H22zM36 47h14v10H36zM67 47h13l-1 10H67zM52 59h13l-3 9H52zM36 69h13v7q-8 0-13-7zM52 17q8 1 13 7H52z"/><path fill="none" stroke="A" stroke-width="1.800" d="M19 46h62M23 58h54M23 34h54M33 69h34M33 24h34M51 15v62M51 15q-32 31 0 62M51 15q32 31 0 62"/><path fill="B" d="M87 10l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM12 14l1.500 4.500L18 20l-4.500 1.500L12 26l-1.500-4.500L6 20l4.500-1.500z"/>'},
+ {id:'couvert',name:'COUVERT FM',f:'101.9',genre:'Jazz e bossa nova',slogan:'Ninguém pediu. Todo mundo paga.',
+  desc:'Contrabaixo, piano e bossa ao fundo, enquanto você finge que entende de vinho.',mood:'Elegância no débito',
+  host:"Maître Anselmo",bio:"Crítico de jazz por vaidade, garçom por necessidade. Explica o solo enquanto a sua comida esfria.",
+  grid:['08h Bossa com Adoçante','13h Executivo sem Sobremesa','20h Mesa para Um','23h Saideira Atonal'],
+  ficha:{"estilos": ["Jazz", "Bossa nova", "Trilha de restaurante caro"], "hora": "Ao anoitecer, com uma taça na mão e a outra na carteira.", "publico": "2.415 entendidos e 2.400 que só acharam bonito.", "sede": "Mesa do canto, ao lado da porta do banheiro.", "bula": "Não estalar os dedos no contratempo. Os 10% são opcionais, a vergonha não."},
+  recados:[
+   ["@dez.por.cento", "Opcional, mas olham feio", "Pedi água da casa e uma música da casa. Cobraram as duas."],
+   ["@solo.de.contrabaixo", "Aproveita para ir ao banheiro", "Aplaudi no meio da música para parecer entendido. Era só o músico tossindo."],
+   ["@notas.de.carvalho", "Cheira a rolha e a dívida", "Girei a taça com tanta classe que batizei a mesa do lado."],
+   ["@bossa.no.elevador", "Mora no térreo", "Botei para um jantar romântico. Ela foi embora no refrão. Não tinha refrão."],
+   ["@mesa.para.um", "Reserva feita com antecedência", "Jantei sozinho com esta rádio. Rachamos a conta e ela não pagou."]],
+  comerciais:[['comerciais/couvert-pretexto.mp3','Restaurante Pretexto'],['comerciais/couvert-rancor.mp3','Vinho Rancor'],['comerciais/couvert-heranca.mp3','Cruzeiro Herança']],espectro:['#123f3c','#2b7a6b','#d98a5b','#f0dcb8'],pal:['#123f3c','#f0dcb8','#d9704a'],
+  motif:'<circle cx="50" cy="45" r="31" fill="B"/><circle cx="50" cy="45" r="25" fill="none" stroke="A" stroke-width="1"/><circle cx="50" cy="45" r="20.500" fill="none" stroke="A" stroke-width="1"/><circle cx="50" cy="45" r="12" fill="C"/><circle cx="50" cy="45" r="3" fill="A"/><path fill="C" d="M7 14h2.500v18H11V14h2.500v18H15V14h2.500v22a5 5 0 0 1-3 4.600V78h-4.500V40.600A5 5 0 0 1 7 36z"/><path fill="C" d="M86 78V52h-4V26c0-8 4-12 9-13v65z"/>'}
 ];

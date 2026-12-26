@@ -61,6 +61,51 @@ const COMUNIDADE={
    som:['“{m}” pede túnel','{a} deixou a minha cozinha com cara de pista','“{m}” com a luz apagada é outra coisa','começou “{m}” e o meu abajur virou neon','{a} fez isso pensando em mim no posto, certeza'],
    ad:['{a} me ganhou na primeira frase e me perdeu no preço','intervalo é o pedágio da madrugada','até o comercial tem farol de neblina'],
    dona:['Boa noite, passageiros. O destino é opcional.','Vejo uma luz no fim do túnel. É a do painel.','Quem estiver dirigindo larga o chat. A música eu seguro.','A noite é longa. A vaga é que é apertada.'],
-   volta:['{v} essa eu li com reverb','{v} encosta aí, tem café','{v} falou bonito, parece placa de estrada','boa, {v}. segue o fluxo','{v} a madrugada concorda com você','{v} mandou essa e sumiu na neblina']}}
+   volta:['{v} essa eu li com reverb','{v} encosta aí, tem café','{v} falou bonito, parece placa de estrada','boa, {v}. segue o fluxo','{v} a madrugada concorda com você','{v} mandou essa e sumiu na neblina']}},
+ corre:{
+  recados:[
+   ['@baldeacao','Perdeu dois ônibus e a paciência','Decorei o disco inteiro na integração. Dava para gravar outro até ele chegar.'],
+   ['@meta.batida','Bateram nele também','MC Planilha falou “foca”. Foquei tanto que passei do meu ponto.'],
+   ['@pix.agendado','Para um dia melhor','Essa batida me deu coragem de cobrar quem me deve. Era eu mesmo.'],
+   ['@flow.de.telemarketing','Não desligue, sua rima é importante','Rimei com o cliente por quinze minutos. Ele cancelou o plano e me seguiu.'],
+   ['@marmita.sem.mistura','Arroz autoral','O grave sacudiu minha marmita no colo. Virou feijoada.'],
+   ['@coach.do.busao','Palestra até o terminal','Falei que o sucesso é uma viagem. O fiscal perguntou da passagem.'],
+   ['@segundo.turno','Do primeiro ele não lembra','Dormi em pé ouvindo a rádio. Acordei promovido a poste.']],
+  chat:{
+   papo:['acordei às quatro para vencer. perdi para o sono às cinco','quem está no segundo emprego digita com a mão do primeiro','esse grave desentortou a minha coluna','meu chefe sou eu e hoje não vim','o ônibus lotou e o beat também','cliente falou “é rapidinho”. preparem o velório','tenho uma rima com boleto, mas venceu','alguém tem carregador? de celular e de vontade','meta do mês: chegar no mês que vem','marmita no colo, fone no ouvido, dignidade no porta-malas','trabalhei tanto hoje que recebi um agradecimento','fui fazer um corre e voltei andando','meu networking é o pessoal do ponto','descansar é para quem pode, eu só desligo','fiz freestyle na entrevista. não rimou com contratado','três empregos e o meu cachorro ainda me sustenta emocionalmente'],
+   som:['“{m}” BATEU SECO','{a} rimou a minha semana inteira','coloquei “{m}” e o ônibus andou mais rápido','esse beat de “{m}” paga aluguel?','{a} falou por mim e nem cobrou hora extra'],
+   ad:['{a} me conhece melhor que o RH','até o comercial está fazendo hora extra','abaixa que o cobrador reconhece a minha voz'],
+   dona:['Boa, meu povo cansado. Quem sentou, perdeu o lugar.','Aqui ninguém dorme no ponto. Dorme no banco, que é mais macio.','Rima do dia: esforço com desconto. Desconto na folha.','Quem está atrasado, levanta a mão. Agora corre.'],
+   volta:['{v} mandou a real e o real desvalorizou','{v} bota isso num refrão','{v} descansa cinco minutos, eu te cubro','respeito, {v}. nota fiscal enviada','{v} isso é flow ou é fome?','{v} você falou tudo no horário de almoço']}},
+ suvaco:{
+  recados:[
+   ['@calca.boca.de.sino','Não passa na porta do elevador','Fiz o passinho no mercado. A promoção era de carne, mas aplaudiram o meu quadril.'],
+   ['@suor.nobre','Vem de família','Emprestei minha toalha na pista. Voltou com outra pessoa.'],
+   ['@baixo.gordo','O colesterol também','O baixo entrou e a minha lombar saiu.'],
+   ['@costeleta.oficial','Tem CPF próprio','Toninho mandou rebolar com calma. A maca também veio com calma.'],
+   ['@salto.plataforma','Vê o show do alto','Caí do salto no meio do solo. Deu tempo de fazer duas voltas.'],
+   ['@lenta.das.duas','Ainda esperando o convite','Tirei a pessoa mais linda do salão para dançar. Era o espelho.'],
+   ['@ventilador.no.tres','E ainda é pouco','Meu vizinho reclamou do barulho. Convidei para a pista. Agora reclamo eu.']],
+  chat:{
+   papo:['levantei o braço e o cachorro saiu da sala','alguém abre a janela? é urgente e é por minha causa','esse baixo mexeu num quadril que eu nem usava','dançando de meia no corredor, zero arrependimento até agora','caí, mas foi no tempo','minha camisa está mais molhada que o meu currículo','quem tem gelo? é para o joelho','fiz a faxina toda no passinho. quebrei só dois vasos','o globo caiu, mas a festa segue','minha sogra desceu até o chão. chamamos os bombeiros','desliguei o ventilador para ficar no clima. religuei','se eu parar de dançar eu esfrio e se eu esfriar eu travo','aquela lenta e eu abraçado na vassoura','meu fisioterapeuta está aqui e está tomando nota','passei perfume por cima. piorou','no meu tempo a gente suava com mais classe'],
+   som:['“{m}” QUE SUINGUE','{a} me fez perder dois quilos e a chave de casa','“{m}” devia vir com toalha','com “{m}” até a minha geladeira rebolou','{a} toca e o meu joelho pede perdão'],
+   ad:['{a} falou de mim sem citar o nome','intervalo bom é o que dá para torcer a camisa','{a} chegou na hora certa. o cheiro também'],
+   dona:['Boa noite, minhas delícias oleosas. A pista está liberada e escorregadia.','Quem não está dançando, está segurando a bolsa.','Braço para baixo, coração para cima. É lei municipal.','Achei uma dentadura perto da caixa de som. O dono pode vir rebolando.'],
+   volta:['{v} fala isso rebolando','{v} chegou e a temperatura subiu dois graus','{v} vem para o meio da roda','respeito, {v}, mas abaixa esse braço','{v} tem suingue até digitando','{v} me tira para dançar na próxima']}},
+ couvert:{
+  recados:[
+   ['@acorde.com.setima','Não sabe o que é, mas concorda','Disse que o disco tinha textura. O garçom achou que eu falava do pudim.'],
+   ['@cafe.descafeinado','Qual é o sentido?','A bossa me deixou calmo. A conta me deixou acordado.'],
+   ['@boina.no.verao','Coçando com elegância','Fechei os olhos para sentir o piano. Levaram o meu prato.'],
+   ['@improviso.financeiro','Sem partitura e sem saldo','O músico improvisou seis minutos. Eu improvisei a desculpa do cartão.'],
+   ['@banquinho.e.violao','O banquinho é emprestado','Cantei baixinho no ouvido dela. Ela pediu para eu falar com o gerente.'],
+   ['@taca.da.vizinha','Pegou por engano três vezes','Falei “que safra” para um copo de suco de uva. Concordaram.'],
+   ['@guardanapo.de.pano','Já tem doze em casa','Vim pelo pão de graça. O pão não era de graça.']],
+  chat:{
+   papo:['alguém entendeu o solo? pergunto por um amigo','estou balançando a cabeça no ritmo errado, mas com convicção','o garçom já me olhou três vezes. vou pedir outra água','fechei os olhos para parecer profundo e cochilei','esse piano combina com a minha louça suja','a mesa ao lado brigou e a trilha ficou perfeita','pedi o prato mais barato. veio um talo','coloquei para cozinhar. o miojo ficou autoral','aplaudi antes da hora de novo','tem gente que é jazz, eu sou o couvert','a lua, o mar, o violão e a parcela do sofá','servi a água da torneira na jarra bonita. ninguém notou','abri um vinho de promoção e falei em francês com ele','se a música não tem fim, a conta também não vem','o contrabaixo está triste ou é o músico?','minha avó disse que isso é música de dentista. fino'],
+   som:['“{m}”, um clássico que acabei de conhecer','{a} toca como quem não olha o preço','“{m}” harmoniza com queijo e solidão','que fraseado, {a}. não sei o que é, mas que fraseado','“{m}” deixou o meu miojo com cara de entrada'],
+   ad:['{a} tem notas de desespero no final','o comercial também entra nos 10%?','{a} me serviu a verdade em prato raso'],
+   dona:['Boa noite. A música é ao vivo na sua imaginação e na sua conta.','Peço silêncio durante o solo. E durante a cobrança.','A cozinha fechou, mas a melancolia vai até tarde.','Temos uma mesa para dois. O segundo é por sua conta.'],
+   volta:['{v} belo comentário, com final amadeirado','{v} aceita um pãozinho? custa vinte e dois reais','{v} disse isso no contratempo. ousado','brindo a isso, {v}. com a taça vazia','{v} anotado, vai sair na conta','{v} fala mais baixo, o contrabaixo é sensível']}}
 };
 ESTACOES.forEach(e=>Object.assign(e,{chat:COMUNIDADE[e.id].chat,recados:[...COMUNIDADE[e.id].recados,...e.recados]}));

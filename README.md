@@ -1,6 +1,6 @@
 # Spin Deck
 
-Rádio online de humor com quatro estações, músicas de licença livre e comerciais fictícios. É um projeto sem fins lucrativos.
+Rádio online de humor com sete estações, músicas de licença livre e comerciais fictícios. É um projeto sem fins lucrativos.
 
 O site é formado só por arquivos estáticos: abra `index.html` por um servidor web ou publique a pasta como está.
 
@@ -253,3 +253,54 @@ O site é formado só por arquivos estáticos: abra `index.html` por um servidor
 | [Roller Star](https://freemusicarchive.org/music/Monroeville_Music_Center/Choose_Your_Own_Adventure/Roller_Star/) | Monroeville Music Center | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | [The Race Forever](https://freemusicarchive.org/music/Monroeville_Music_Center/Choose_Your_Own_Adventure/The_Race_Forever/) | Monroeville Music Center | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | [Motocross Mania](https://freemusicarchive.org/music/Monroeville_Music_Center/Choose_Your_Own_Adventure/Motocross_Mania/) | Monroeville Music Center | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+
+### Corre FM (13)
+
+| Música | Artista | Licença |
+| --- | --- | --- |
+| [Good Kids Inst](https://freemusicarchive.org/music/holiznaraps/good-kids/good-kids-inst/) | HoliznaRAPS | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Phases (Instrumental)](https://freemusicarchive.org/music/holiznaraps/phases/phases-instrumental/) | HoliznaRAPS | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Steak Fingers](https://freemusicarchive.org/music/C_Scott/Stage_Theory_Beats_vol_3/CScott_-_Stage_Theory_Beats_vol_3_-_17_Steak_Fingers1/) | C. Scott | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [Tiga Maine - Snakes Remix (Ft. Marka, TheeOri & ROBNORI)](https://freemusicarchive.org/music/tiga-maine/single/tiga-maine-snakes-remix-ft-marka-theeori-robnori/) | Tiga Maine | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [1984 by Ketsa X The Conscious MC](https://freemusicarchive.org/music/Ketsa/concrete-flowers/1984-by-ketsa-x-the-conscious-mc/) | Ketsa | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Can't Think Straight No More (Clean)](https://freemusicarchive.org/music/creepzz/single/cant-think-straight-no-more-clean/) | Creepzz | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [A Rose in the Concrete](https://freemusicarchive.org/music/Ketsa/soul-sighs/a-rose-in-the-concrete/) | Ketsa | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Gotta Move On (Radio Edit)](https://freemusicarchive.org/music/creepzz/single/gotta-move-on-radio-edit/) | Creepzz | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Self Explainitory](https://freemusicarchive.org/music/Black_Ant/Free_Beats_Sel_3/self_serve/) | Black Ant | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [Sovereignty by KETSA X TCC](https://freemusicarchive.org/music/ketsa-x-the-conscious-collective/urban-esoterics/sovereignty-by-ketsa-x-tcc/) | KETSA X THE CONSCIOUS COLLECTIVE | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Me & You](https://freemusicarchive.org/music/creepzz/single/me-you/) | Creepzz | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [The Double Slit Test by Ketsa x TCC](https://freemusicarchive.org/music/Ketsa/concrete-flowers/the-double-slit-test-by-ketsa-x-tcc/) | Ketsa | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Real Joint](https://freemusicarchive.org/music/Ketsa/concrete-flowers/real-joint/) | Ketsa | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+
+### Suvaco Soul (11)
+
+| Música | Artista | Licença |
+| --- | --- | --- |
+| [Uptown Swag](https://freemusicarchive.org/music/beat-mekanik/single/uptown-swag/) | JMHBM | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Sunny Side Groove](https://freemusicarchive.org/music/veslair-music/everyday-frames/sunny-side-groove/) | Veslair music | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Fender Funk](https://freemusicarchive.org/music/mr-smith/fever-dreams-1/fender-funk/) | Mr Smith | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Kick Back](https://freemusicarchive.org/music/Mahogany_Marie/Kick_Back/Kick_Back/) | Mahogany Marie | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Rainbow Boogie Space Funk](https://freemusicarchive.org/music/John_Bartmann/retro-boogie/rainbow-boogie-space-funk/) | John Bartmann | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Share Your Soul](https://freemusicarchive.org/music/Ketsa/soul-sighs/share-your-soul/) | Ketsa | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Chi Town Funk](https://freemusicarchive.org/music/mr-smith/streamliner/chi-town-funk/) | Mr Smith | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Brass on the Boardwalk](https://freemusicarchive.org/music/veslair-music/background-stories/brass-on-the-boardwalk/) | Veslair music | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Moonlove Funk](https://freemusicarchive.org/music/MC_Cullah/Cullahsus/01%20-%20Moonlove_Funk/) | Cullah | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Touch of Funk](https://freemusicarchive.org/music/beat-mekanik/single/touch-of-funk/) | JMHBM | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Back to the Seventies](https://freemusicarchive.org/music/amarent/anew/back-to-the-seventies/) | Amarent | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+
+### Couvert FM (12)
+
+| Música | Artista | Licença |
+| --- | --- | --- |
+| [Makie Elkino](https://freemusicarchive.org/music/William_Ross_Chernoffs_Nomads/Aim_to_Stay/William_Ross_Chernoffs_Nomads_-_Aim_to_Stay_-_01_Makie_Elkino/) | William Ross Chernoff's Nomads | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [It's Not Over 'Til The Bossa Nova](https://freemusicarchive.org/music/shane-ivers/single/its-not-over-til-the-bossa-nova/) | Shane Ivers | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Dances and Dames](https://freemusicarchive.org/music/Kevin_MacLeod/Jazz_Sampler/Dances_and_Dames/) | Kevin MacLeod | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [The Endless March of Sadness](https://freemusicarchive.org/music/Unheard_Music_Concepts/Slow/03_The_Endless_March_of_Sadness/) | Unheard Music Concepts | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Take Four](https://freemusicarchive.org/music/geoff-harvey-purple-planet-music/cool-struttin/take-four/) | Geoff Harvey - Purple Planet Music | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Brazilian Sunsets](https://freemusicarchive.org/music/Ketsa/cc-by-free-to-use-for-anything/brazilian-sunsets/) | Ketsa | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [The Urban Gentry](https://freemusicarchive.org/music/beat-mekanik/single/the-urban-gentry/) | JMHBM | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [You da Bossa](https://freemusicarchive.org/music/Ketsa/jazz-hop-1/you-da-bossa/) | Ketsa | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Four-Way](https://freemusicarchive.org/music/William_Ross_Chernoffs_Nomads/Aim_to_Stay/William_Ross_Chernoffs_Nomads_-_Aim_to_Stay_-_05_Four-Way/) | William Ross Chernoff's Nomads | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Suco de Abacaxi](https://freemusicarchive.org/music/Guifrog/Suco_de_Abacaxi/Guifrog_-_Suco_de_Abacaxi/) | Guifrog | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [I Knew a Guy](https://freemusicarchive.org/music/Kevin_MacLeod/Jazz_Sampler/I_Knew_a_Guy/) | Kevin MacLeod | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [Cool Struttin'](https://freemusicarchive.org/music/geoff-harvey-purple-planet-music/cool-struttin/cool-struttin/) | Geoff Harvey - Purple Planet Music | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |

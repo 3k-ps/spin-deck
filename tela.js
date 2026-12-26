@@ -182,6 +182,9 @@ $('mVideo').onclick=()=>modoVideo(true);$('mAudio').onclick=()=>modoVideo(false)
 /* ---------- janelas ---------- */
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 document.querySelectorAll('#credits,#lab').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
+/* a faixa do sistema acompanha a tela que está aberta */
+const faixa=document.querySelector('meta[name=theme-color]'),pintaFaixa=()=>{faixa.content=$('tuner').open&&innerWidth<=500?'#f3f6fd':$('ficha').open||$('cheia').open&&innerWidth<=768?'#F9FAFC':'#E5E6F3'};
+['tuner','ficha','cheia'].forEach(i=>new MutationObserver(pintaFaixa).observe($(i),{attributeFilter:['open']}));
 $('openCredits').onclick=()=>{
  const daRadio=e=>FAIXAS.filter(f=>f.radio===e.id);
  $('cbody').innerHTML='<p>Todas as músicas têm licença livre. Os arquivos foram convertidos para AAC e tiveram o volume e o silêncio das pontas ajustados, com fade no começo e no fim. As capas são ilustrações da própria rádio. Rádios, locutores, anunciantes e recados de ouvintes são fictícios.</p>'+

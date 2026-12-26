@@ -148,15 +148,15 @@ a{color:#3549a8;text-underline-offset:3px}#credits li a{display:inline-block;pad
 
 /* ---------- marca e No ar ---------- */
 header{justify-content:flex-start;gap:20px;position:relative;z-index:2}
-.marca{display:flex;align-items:center;gap:11px;font-weight:600;font-size:23px;letter-spacing:-.035em;white-space:nowrap}.marca svg{width:34px;height:34px;flex:none}
-.noar{position:relative;isolation:isolate}
-.noar b{display:flex;align-items:center;gap:8px;height:36px;padding:0 15px 0 13px;border-radius:99px;background:#fff;border:1.5px solid #f0523d66;font-size:13px;font-weight:700;white-space:nowrap}
-.noar i{width:8px;height:8px;border-radius:50%;background:#e8402b;animation:p 1.6s infinite}
-.noar:before,.noar:after{content:'';position:absolute;z-index:-1;border-radius:50%;pointer-events:none;will-change:transform,opacity}
-.noar:before{inset:-26px -34px;background:radial-gradient(closest-side,#f0402bb0,#f0523d4d 48%,#f0523d00);animation:brasa 5.5s ease-in-out infinite alternate}
-.noar:after{inset:-34px -46px;background:radial-gradient(closest-side,#ff7a5a8c,#ff7a5a00);animation:brasa2 7.5s ease-in-out infinite alternate}
-@keyframes brasa{from{transform:translate(-20px,-5px) scale(.8,.85);opacity:.6}to{transform:translate(24px,6px) scale(1.25,1.05);opacity:1}}
-@keyframes brasa2{from{transform:translate(36px,7px) scale(1.15);opacity:.35}to{transform:translate(-34px,-6px) scale(.85);opacity:.95}}
+.marca{display:flex;align-items:center;gap:12px;font-weight:800;font-size:24px;line-height:1;letter-spacing:-.045em;color:#000;white-space:nowrap}.marca svg{width:34px;height:34px;flex:none}
+/* "No ar": sinal de transmissão sem caixa, com um brilho pequeno só atrás da antena */
+.noar{position:relative;isolation:isolate;display:flex;align-items:center;gap:8px;margin-left:auto;font-size:14px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;user-select:none}
+.noar svg{width:30px;height:30px;flex:none;overflow:visible;fill:none;stroke:#e8402b;stroke-width:2.2;stroke-linecap:round}.noar circle{fill:#e8402b;stroke:none}
+.noar path{opacity:.28}.playing .noar path{animation:sinal 2s ease-out infinite}.playing .noar path+path{animation-delay:.28s}
+@keyframes sinal{0%,100%{opacity:.18}30%{opacity:1}}
+.noar:before{content:'';position:absolute;z-index:-1;left:15px;top:50%;width:76px;height:76px;margin:-38px;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,#f0523d6b,#f0523d24 52%,#f0523d00);opacity:.45;transition:opacity .5s}
+.playing .noar:before{opacity:1;animation:brasa 4s ease-in-out infinite alternate}
+@keyframes brasa{from{transform:scale(.8)}to{transform:scale(1.12)}}
 /* ---------- avatares parados ---------- */
 .avatar{width:66px;height:66px;flex:none;border-radius:50%;overflow:hidden;box-shadow:0 0 0 3px #fff,0 8px 18px -6px #23264a80}.avatar svg,.knob svg{width:100%;height:100%;display:block}
 /* ---------- sintonizar ---------- */
@@ -181,8 +181,8 @@ header{justify-content:flex-start;gap:20px;position:relative;z-index:2}
 .carro{animation:carro 15s linear infinite}@keyframes carro{to{transform:translateX(720px)}}.carro.volta{animation:volta 19s linear -7s infinite}@keyframes volta{to{transform:translateX(-740px)}}
 /* ---------- rodapé ---------- */
 footer{max-width:1180px;margin:auto;padding:28px 28px 36px;display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;align-items:center;font-size:14px;color:var(--mute)}footer .link{color:var(--ink);font-size:14px}
-@media(max-width:768px){.palco{margin:-16px -16px 0;border-radius:28px 28px 0 0;padding:14px 8% 24px}footer{padding:16px 20px 32px}header{gap:16px}.marca{font-size:21px}.marca svg{width:31px;height:31px}}
-.marca{position:relative;z-index:1}#icone{width:46px;height:46px;overflow:visible;filter:drop-shadow(-1px -1px 2px #ffffffd9) drop-shadow(2px 4px 5px #7f8ac052)}@media(max-width:768px){#icone{width:42px;height:42px}}
+@media(max-width:768px){.palco{margin:-16px -16px 0;border-radius:28px 28px 0 0;padding:14px 8% 24px}footer{padding:16px 20px 32px}header{gap:16px}.marca{font-size:22px}.marca svg{width:31px;height:31px}}
+.marca{position:relative;z-index:1}.marca i{display:inline-block;width:7px;height:7px;margin-left:3px;border-radius:50%;background:#e98325}#icone{width:46px;height:46px;overflow:visible;filter:drop-shadow(-1px -1px 2px #ffffffd9) drop-shadow(2px 4px 5px #7f8ac052)}@media(max-width:768px){#icone{width:42px;height:42px}}
 .palco{padding-inline:13.5%}
 @media(max-width:768px){.palco{padding-inline:12%}}
 @media(max-width:360px){#cname{white-space:normal;font-size:14px;line-height:1.2}}
@@ -218,7 +218,7 @@ html,body{overflow-x:clip}
 #estilo svg{width:19px;height:19px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 @media(max-width:480px){#console .head{gap:8px}#console .head>div{flex:1}#cname{font-size:15px;line-height:1.15}#cmeta{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}#estilo,#mute{width:40px;height:40px}#play{width:48px;height:48px}}
 @media(max-width:375px){#cname{font-size:14px}#cmeta{-webkit-line-clamp:1}}
-@media(max-width:345px){#console .head{gap:6px}#cdisc{width:40px;height:40px}#cname{font-size:12.500px}#cmeta{display:none}#estilo,#mute{width:36px;height:36px}#play{width:44px;height:44px}}
+@media(max-width:345px){#console .head{gap:6px}#cdisc{width:40px;height:40px}#cname{font-size:12.5px}#cmeta{display:none}#estilo,#mute{width:36px;height:36px}#play{width:44px;height:44px}}
 /* pulso na cor da rádio atrás do avatar, só com o som tocando */
 #cdisc{position:relative;isolation:isolate;overflow:visible;box-shadow:none}#cdisc svg{border-radius:50%;box-shadow:0 0 0 3px #fff,0 8px 18px -6px #23264a80}
 #cdisc:before,#cdisc:after{content:"";position:absolute;inset:0;z-index:-1;border-radius:50%;background:var(--cor);opacity:0}
@@ -230,7 +230,7 @@ html,body{overflow-x:clip}
 #estilo,#mute{background:#ffffffb8;box-shadow:0 2px 8px #3a3d5c14}#mute.m{background:var(--ink)}
 @media(max-width:480px){#console{padding:18px 6px 10px}#luz{inset:-20px -16px -10px}}
 .semvol .vol{display:none}@media(min-width:769px){.bars{height:80px}.bars i{width:6px}}
-@media(max-width:500px){#breve{inset:66px 0 14px;gap:7px}#breve b{font-size:17px}#breve p{font-size:14px;line-height:1.4}}@media(max-width:360px){#breve{gap:5px;padding:0 9%}#breve b{font-size:15px}#breve p{font-size:12.500px}#breve .pill{height:44px;margin-top:2px}}
+@media(max-width:500px){#breve{inset:66px 0 14px;gap:7px}#breve b{font-size:17px}#breve p{font-size:14px;line-height:1.4}}@media(max-width:360px){#breve{gap:5px;padding:0 9%}#breve b{font-size:15px}#breve p{font-size:12.5px}#breve .pill{height:44px;margin-top:2px}}
 
 /* ---------- recados e chat ---------- */
 #comunidade .modo{margin-bottom:20px;background:#eef0f6;box-shadow:none}#maisRecados{display:block;width:100%;margin-top:18px;background:#eef0f6;box-shadow:none}
@@ -258,8 +258,8 @@ html,body{overflow-x:clip}
 </head>
 <body>
 <header>
- <div class="marca"><svg id="icone" viewBox="141 141 742 742" aria-hidden="true"><defs><linearGradient id="iT" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#f3f4fa"/></linearGradient><linearGradient id="iA" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#bfc5da"/><stop offset=".5" stop-color="#e6e8f2"/><stop offset="1" stop-color="#fff"/></linearGradient><linearGradient id="iM" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4f5f8"/><stop offset=".4" stop-color="#c3c7d1"/><stop offset=".6" stop-color="#eceef2"/><stop offset="1" stop-color="#b3b8c4"/></linearGradient></defs><path fill="url(#iT)" d="M346.5 141.5H677.5C809 141.5 882.5 215 882.5 346.5V677.5C882.5 809 809 882.5 677.5 882.5H346.5C215 882.5 141.5 809 141.5 677.5V346.5C141.5 215 215 141.5 346.5 141.5Z"/><g transform="translate(512 512)" fill="none"><circle r="333" fill="url(#iA)"/><circle r="324" fill="#101114"/><g stroke="#1c1d22" stroke-width="1.5"><circle r="150"/><circle r="164"/><circle r="178"/><circle r="192"/><circle r="206"/><circle r="220"/><circle r="234"/><circle r="248"/><circle r="262"/><circle r="276"/><circle r="290"/><circle r="304"/><circle r="318"/></g><g stroke="#fff" stroke-width="40" stroke-linecap="round"><path d="M-50-188.5A195 195 0 0 1 195 0M-115-80A140 140 0 0 1 140 0"/><path transform="rotate(180)" d="M-50-188.5A195 195 0 0 1 195 0M-115-80A140 140 0 0 1 140 0"/></g><circle r="95" fill="#fff"/><circle r="55" fill="#101114"/><circle r="52.5" fill="url(#iM)"/><circle r="13" fill="#101114"/><circle cy="-264" r="12" fill="#e98325"/></g></svg><span>Spin Deck</span></div>
- <span class="noar"><b><i></i>No ar</b></span>
+ <div class="marca"><svg id="icone" viewBox="141 141 742 742" aria-hidden="true"><defs><linearGradient id="iT" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#f3f4fa"/></linearGradient><linearGradient id="iA" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#bfc5da"/><stop offset=".5" stop-color="#e6e8f2"/><stop offset="1" stop-color="#fff"/></linearGradient><linearGradient id="iM" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4f5f8"/><stop offset=".4" stop-color="#c3c7d1"/><stop offset=".6" stop-color="#eceef2"/><stop offset="1" stop-color="#b3b8c4"/></linearGradient></defs><path fill="url(#iT)" d="M346.5 141.5H677.5C809 141.5 882.5 215 882.5 346.5V677.5C882.5 809 809 882.5 677.5 882.5H346.5C215 882.5 141.5 809 141.5 677.5V346.5C141.5 215 215 141.5 346.5 141.5Z"/><g transform="translate(512 512)" fill="none"><circle r="333" fill="url(#iA)"/><circle r="324" fill="#101114"/><g stroke="#1c1d22" stroke-width="1.5"><circle r="150"/><circle r="164"/><circle r="178"/><circle r="192"/><circle r="206"/><circle r="220"/><circle r="234"/><circle r="248"/><circle r="262"/><circle r="276"/><circle r="290"/><circle r="304"/><circle r="318"/></g><g stroke="#fff" stroke-width="40" stroke-linecap="round"><path d="M-50-188.5A195 195 0 0 1 195 0M-115-80A140 140 0 0 1 140 0"/><path transform="rotate(180)" d="M-50-188.5A195 195 0 0 1 195 0M-115-80A140 140 0 0 1 140 0"/></g><circle r="95" fill="#fff"/><circle r="55" fill="#101114"/><circle r="52.5" fill="url(#iM)"/><circle r="13" fill="#101114"/><circle cy="-264" r="12" fill="#e98325"/></g></svg><span><span>Spin Deck<i></i></span></span></div>
+ <span class="noar"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="3.6"/><path d="M9.700 9.7a7.500 7.50 0 0 0 0 10.600M20.300 9.7a7.500 7.50 0 0 1 0 10.600"/><path d="M5.800 5.8a13 13 0 0 0 0 18.400M24.200 5.8a13 13 0 0 1 0 18.400"/></svg>No ar</span>
 </header>
 <main>
 <section>

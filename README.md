@@ -6,7 +6,7 @@ O site é formado só por arquivos estáticos: abra `index.html` por um servidor
 
 ## O que cada licença cobre
 
-- **Músicas (`audio/`):** pertencem aos artistas listados abaixo e seguem a licença indicada em cada faixa. As da Rádio Naftalina são gravações lançadas até 1925, em domínio público no Brasil e nos Estados Unidos. Os arquivos foram convertidos para AAC, com volume ajustado e entrada e saída suavizadas.
+- **Músicas (`audio/`):** pertencem aos artistas listados abaixo e seguem a licença indicada em cada faixa. Os arquivos foram convertidos para AAC, com volume ajustado e entrada e saída suavizadas.
 - **Comerciais (`comerciais/`):** anunciantes fictícios, com vozes sintéticas. As vozes femininas da Boleto Beats usam o modelo Dii, com licença CC BY-NC-SA 4.0, que não permite uso comercial. Parte dos comerciais usa trechos de músicas da lista, com volume reduzido. Os créditos completos das vozes estão na seção de créditos do site.
 - **Código:** nenhuma licença de reutilização foi definida.
 
@@ -501,53 +501,27 @@ O site é formado só por arquivos estáticos: abra `index.html` por um servidor
 | [Circles Round the Sun](https://freemusicarchive.org/music/mr-smith/streamliner/circles-round-the-sun/) | Mr Smith | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [Nada](https://archive.org/details/jamendo-144517) | Marcello Correa e Castro | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 
-### Rádio Naftalina (46)
+### Rádio Naftalina (20)
 
 | Música | Artista | Licença |
 | --- | --- | --- |
-| [Isto É Bom](https://archive.org/details/xisto-bahia-isto-e-bom-1902) | Bahiano | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
-| [Perdão, Emília](https://archive.org/details/o-gondoleiro-do-amor) | Mário Pinheiro | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
-| [Corta-Jaca](https://archive.org/details/o-gondoleiro-do-amor) | Pepa Delgado e Mário Pinheiro | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
-| [Rasga o Coração (Iara)](https://archive.org/details/o-gondoleiro-do-amor) | Intérprete não identificado | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
-| [A Conquista do Ar (Santos Dumont)](https://archive.org/details/xisto-bahia-isto-e-bom-1902) | Banda da Casa Edison | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
-| [Os Colarinhos](https://archive.org/details/xisto-bahia-isto-e-bom-1902) | Bahiano | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
-| [Na Casa Branca da Serra](https://archive.org/details/xisto-bahia-isto-e-bom-1902) | Cadete | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
-| [Primeiro Amor](https://archive.org/details/xisto-bahia-isto-e-bom-1902) | Patápio Silva | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
-| [Casinha Pequenina](https://archive.org/details/o-gondoleiro-do-amor) | Mário Pinheiro | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
-| [A Mulher Perdida](https://archive.org/details/o-gondoleiro-do-amor) | Mário Pinheiro | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
-| [Acorda](https://archive.org/details/o-gondoleiro-do-amor) | Mário Pinheiro | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
-| [Casinha Bonitinha](https://archive.org/details/o-gondoleiro-do-amor) | Mário Pinheiro | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
-| [Franqueza Rude](https://archive.org/details/o-gondoleiro-do-amor) | Intérprete não identificado | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
-| [Iara](https://archive.org/details/o-gondoleiro-do-amor) | Banda da Casa Edison | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
-| [Minha Terra](https://archive.org/details/o-gondoleiro-do-amor) | Intérprete não identificado | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
-| [O Matuto](https://archive.org/details/o-gondoleiro-do-amor) | Mário Pinheiro | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
-| [Pela Porta de Detrás](https://archive.org/details/o-gondoleiro-do-amor) | Mário Pinheiro | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
-| [Pinica-Pau](https://archive.org/details/o-gondoleiro-do-amor) | Intérprete não identificado | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
-| [A Aurora Surge Brilhante](https://archive.org/details/xisto-bahia-isto-e-bom-1902) | Cadete | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
-| [Esmeralda](https://archive.org/details/xisto-bahia-isto-e-bom-1902) | Cadete | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
-| [Estrela d’Alva](https://archive.org/details/xisto-bahia-isto-e-bom-1902) | Cadete | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
-| [Manhã de Amor](https://archive.org/details/xisto-bahia-isto-e-bom-1902) | Senhorita Odette | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
-| [O Amor da Mulher](https://archive.org/details/xisto-bahia-isto-e-bom-1902) | Caramuru | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
-| [O Taco](https://archive.org/details/xisto-bahia-isto-e-bom-1902) | Bahiano | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
-| [Isto É Bom](https://archive.org/details/xisto-bahia-isto-e-bom-1902) | Eduardo das Neves | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
-| [Beijos](https://archive.org/details/clara-petraglia-a-mulata-xisto-bahia-e-mello-de-moraes-filho) | Senhorita Odette | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
-| [Bolim-Bolacho](https://archive.org/details/clara-petraglia-a-mulata-xisto-bahia-e-mello-de-moraes-filho) | Bahiano | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
-| [Os Mosquitos](https://archive.org/details/clara-petraglia-a-mulata-xisto-bahia-e-mello-de-moraes-filho) | Bahiano | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
-| [Preta Mina](https://archive.org/details/clara-petraglia-a-mulata-xisto-bahia-e-mello-de-moraes-filho) | Banda da Casa Edison | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
-| [Saudade e Argentina](https://archive.org/details/clara-petraglia-a-mulata-xisto-bahia-e-mello-de-moraes-filho) | Chiquinha Gonzaga ao piano | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
-| [Côrte na Roça](https://archive.org/details/clara-petraglia-a-mulata-xisto-bahia-e-mello-de-moraes-filho) | Senhorita Odette | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
-| [Casinha Pequenina](https://archive.org/details/clara-petraglia-a-mulata-xisto-bahia-e-mello-de-moraes-filho) | José Greid | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
-| [Preta Mina](https://archive.org/details/clara-petraglia-a-mulata-xisto-bahia-e-mello-de-moraes-filho) | Luiz de Oliveira | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
-| [Machuca](https://archive.org/details/clara-petraglia-a-mulata-xisto-bahia-e-mello-de-moraes-filho) | Risoleta | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
-| [Mulata Vaidosa](https://archive.org/details/clara-petraglia-a-mulata-xisto-bahia-e-mello-de-moraes-filho) | Mário Pinheiro | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
-| [A Abelha e a Flor](https://archive.org/details/clara-petraglia-a-mulata-xisto-bahia-e-mello-de-moraes-filho) | Mário Pinheiro | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
-| [Poesia e Amor](https://archive.org/details/clara-petraglia-a-mulata-xisto-bahia-e-mello-de-moraes-filho) | Senhorita Odette | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
-| [A Borboleta Gentil](https://archive.org/details/clara-petraglia-a-mulata-xisto-bahia-e-mello-de-moraes-filho) | Senhorita Odette | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
-| [A Baratinha](https://archive.org/details/BahianoABARATINHAMrioSSoJoJoRabeloGravaavoDe1917) | Bahiano | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
-| [Estás Melhor?](https://archive.org/details/estasmelhor1908) | Banda da Casa Edison | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
-| [Em Ti Pensando](https://archive.org/details/loc-jukebox-307157-em-ti-pensando) | Terceto Fitinhas da Cidade Nova | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
-| [Só por Ti, Minha Querida](https://archive.org/details/loc-jukebox-129246-s-por-ti-minha-querida) | Mário Pinheiro | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
-| [Noite Serena](https://archive.org/details/loc-jukebox-129204-noite-serena) | Mário Pinheiro | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
-| [Imitação de um Batuque Africano](https://archive.org/details/loc-jukebox-324371-imita-o-d-um-batuque-africano) | Cezar Nunes | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
-| [O Sarapicotico](https://archive.org/details/loc-jukebox-307162-o-sarapicotico) | La Bella Zazá e Salles Ribeiro | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
-| [O Gondoleiro do Amor](https://archive.org/details/o-gondoleiro-do-amor) | Intérprete não identificado | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
+| [Exotica](https://freemusicarchive.org/music/Juanitos/Exotica/juanitos_-_06_-_exotica/) | Juanitos | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| [El Cha Cha Man](https://freemusicarchive.org/music/Juanitos/Exotica/juanitos_-_02_-_el_cha_cha_man/) | Juanitos | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| [Apprenons le Cha Cha Cha](https://freemusicarchive.org/music/Juanitos/Exotica/juanitos_-_11_-_apprenons_le_cha_cha_cha/) | Juanitos | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| [Limbodrome](https://freemusicarchive.org/music/Juanitos/Exotica/juanitos_-_03_-_limbodrome/) | Juanitos | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| [En Croisière](https://freemusicarchive.org/music/Juanitos/Exotica/juanitos_-_08_-_en_croisiere_1004/) | Juanitos | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
+| [Ultra Swing](https://freemusicarchive.org/music/MrJuan/King_Kong_Man/MrJuan_-_King_Kong_Man_-_09_-_Ultra_Swing/) | MrJuan | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [Señor Bomba](https://freemusicarchive.org/music/MrJuan/King_Kong_Man/MrJuan_-_King_Kong_Man_-_01_-_Seor_Bomba/) | MrJuan | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [Muchacha Chacha](https://freemusicarchive.org/music/MrJuan/King_Kong_Man/MrJuan_-_King_Kong_Man_-_07_-_Muchacha_Chacha/) | MrJuan | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [Rumbaluna](https://freemusicarchive.org/music/MrJuan/King_Kong_Man/MrJuan_-_King_Kong_Man_-_02_-_Rumbaluna/) | MrJuan | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [Swing Out](https://freemusicarchive.org/music/mr-smith/a-new-roar/swing-out/) | Mr Smith | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Trash Town Boogie](https://freemusicarchive.org/music/mr-smith/studio-city/trash-town-boogie/) | Mr Smith | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Ghost Surf Rock](https://freemusicarchive.org/music/Loyalty_Freak_Music/WITCHY_BATTY_SPOOKY_HALLOWEEN_IN_SEPTEMBER_/Ghost_Surf_Rock/) | Loyalty Freak Music | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| [In Your Arms](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500042) | Kevin MacLeod | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Surf Shimmy](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700018) | Kevin MacLeod | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Bummin on Tremelo](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1700032) | Kevin MacLeod | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Malt Shop Bop](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100496) | Kevin MacLeod | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Sock Hop](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100495) | Kevin MacLeod | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Vivacity](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400052) | Kevin MacLeod | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [The Show Must Be Go](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500068) | Kevin MacLeod | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [DarxieLand](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600059) | Kevin MacLeod | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |

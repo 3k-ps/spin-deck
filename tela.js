@@ -170,14 +170,14 @@ function modoVideo(sim){
  $('mVideo').setAttribute('aria-pressed',sim);$('mAudio').setAttribute('aria-pressed',!sim);
 }
 $('mVideo').onclick=()=>modoVideo(true);$('mAudio').onclick=()=>modoVideo(false);
-/* com o dedo: arrastar para a direita traz a TV, e para a esquerda traz a vitrola de volta */
+/* com o dedo: arrastar para a esquerda traz a TV, e para a direita traz a vitrola de volta, na ordem dos botões */
 {const pista=$('pista');let g=null;
- const solta=e=>{if(!g)return;const {puxou,d,v}=g,sim=e.type==='pointercancel'?video:puxou?(Math.abs(v)>.35?v>0:(video?1:0)+d>.5):video;g=null;pista.classList.remove('puxa');if(puxou)requestAnimationFrame(()=>modoVideo(sim))};
+ const solta=e=>{if(!g)return;const {puxou,d,v}=g,sim=e.type==='pointercancel'?video:puxou?(Math.abs(v)>.35?v<0:(video?1:0)-d>.5):video;g=null;pista.classList.remove('puxa');if(puxou)requestAnimationFrame(()=>modoVideo(sim))};
  pista.onpointerdown=e=>{if(e.isPrimary&&!e.button)g={x:e.clientX,y:e.clientY,d:0,v:0,u:e.clientX,t:e.timeStamp,puxou:false}};
  pista.onpointermove=e=>{if(!g)return;const x=e.clientX-g.x,y=e.clientY-g.y;
   if(!g.puxou){if(Math.hypot(x,y)<8)return;if(Math.abs(y)>Math.abs(x)){g=null;return}g.puxou=true;pista.setPointerCapture(e.pointerId);pista.classList.add('puxa')}
   g.v=(e.clientX-g.u)/Math.max(1,e.timeStamp-g.t);g.u=e.clientX;g.t=e.timeStamp;g.d=x/pista.clientWidth;
-  pista.style.setProperty('--v',Math.min(1,Math.max(0,(video?1:0)+g.d)))};
+  pista.style.setProperty('--v',Math.min(1,Math.max(0,(video?1:0)-g.d)))};
  pista.onpointerup=pista.onpointercancel=solta;pista.ondragstart=e=>e.preventDefault()}
 /* ---------- janelas ---------- */
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
@@ -187,9 +187,9 @@ const faixa=document.querySelector('meta[name=theme-color]'),pintaFaixa=()=>{fai
 ['tuner','ficha','cheia'].forEach(i=>new MutationObserver(pintaFaixa).observe($(i),{attributeFilter:['open']}));
 $('openCredits').onclick=()=>{
  const daRadio=e=>FAIXAS.filter(f=>f.radio===e.id);
- $('cbody').innerHTML='<p>Todas as músicas têm licença livre ou estão em domínio público. Os arquivos foram convertidos para AAC e tiveram o volume e o silêncio das pontas ajustados, com fade no começo e no fim. As capas são ilustrações da própria rádio. Rádios, locutores, anunciantes e recados de ouvintes são fictícios.</p>'+
-  ESTACOES.map(e=>`<details><summary>${e.name}<small>${daRadio(e).length} músicas · ${tempoTotal(daRadio(e))}</small></summary><ul>${daRadio(e).map(f=>`<li><b>${esc(f.titulo)}</b><small>${esc(f.artista)} · ${relogio(f.duracao)}${f.autores?`<br>Gravação: ${esc(f.ano)}. Autoria: ${esc(f.autores)}`:""}</small><div><a href="${esc(f.link)}" target="_blank" rel="noopener">Página da música</a><a href="${esc(f.licencaUrl)}" target="_blank" rel="noopener">${f.autores?"":"Licença "}${esc(f.licenca)}</a></div></li>`).join('')}</ul></details>`).join('')+
-  `<h3>Comerciais</h3><p>Anunciantes fictícios, com vozes sintéticas em português do Brasil. O fundo musical dos comerciais novos usa trechos, com volume reduzido, de músicas creditadas acima: Chillin Hard e Dream Culture (Kevin MacLeod), Green Leaves e Nice And Easy (Jason Shaw), No.02 (Room For A Ghost), One Knife (Every Now and Every Then), Neon Laser Horizon, Ethernight Club e Dances and Dames (Kevin MacLeod), Good Kids Inst e Phases (HoliznaRAPS), Steak Fingers (C. Scott), Fender Funk, Chi Town Funk (Mr Smith), Sunny Side Groove (Veslair music), Take Four, Cool Struttin’ (Geoff Harvey - Purple Planet Music), Perdão, Emília (Mário Pinheiro) e Isto É Bom (Bahiano).</p><ul>${VOZES.map(v=>`<li><b>${esc(v.radio)}</b><small>${esc(v.voz)}</small><div>${v.links.map(l=>`<a href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])}</a>`).join('')}</div></li>`).join('')}</ul>`;
+ $('cbody').innerHTML='<p>Todas as músicas têm licença livre. Os arquivos foram convertidos para AAC e tiveram o volume e o silêncio das pontas ajustados, com fade no começo e no fim. As capas são ilustrações da própria rádio. Rádios, locutores, anunciantes e recados de ouvintes são fictícios.</p>'+
+  ESTACOES.map(e=>`<details><summary>${e.name}<small>${daRadio(e).length} músicas · ${tempoTotal(daRadio(e))}</small></summary><ul>${daRadio(e).map(f=>`<li><b>${esc(f.titulo)}</b><small>${esc(f.artista)} · ${relogio(f.duracao)}</small><div><a href="${esc(f.link)}" target="_blank" rel="noopener">Página da música</a><a href="${esc(f.licencaUrl)}" target="_blank" rel="noopener">Licença ${esc(f.licenca)}</a></div></li>`).join('')}</ul></details>`).join('')+
+  `<h3>Comerciais</h3><p>Anunciantes fictícios, com vozes sintéticas em português do Brasil. O fundo musical dos comerciais novos usa trechos, com volume reduzido, de músicas creditadas acima: Chillin Hard e Dream Culture (Kevin MacLeod), Green Leaves e Nice And Easy (Jason Shaw), No.02 (Room For A Ghost), One Knife (Every Now and Every Then), Neon Laser Horizon, Ethernight Club e Dances and Dames (Kevin MacLeod), Good Kids Inst e Phases (HoliznaRAPS), Steak Fingers (C. Scott), Fender Funk, Chi Town Funk (Mr Smith), Sunny Side Groove (Veslair music), Take Four, Cool Struttin’ (Geoff Harvey - Purple Planet Music), DarxieLand, Vivacity e In Your Arms (Kevin MacLeod).</p><ul>${VOZES.map(v=>`<li><b>${esc(v.radio)}</b><small>${esc(v.voz)}</small><div>${v.links.map(l=>`<a href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])}</a>`).join('')}</div></li>`).join('')}</ul>`;
  $('credits').showModal()};
 /* ---------- volume e timer ---------- */
 let vol=.3,mudo=false;

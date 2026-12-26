@@ -64,16 +64,17 @@ function abaChat(sim){
 $('cChat').onclick=()=>abaChat(true);$('cRecados').onclick=()=>abaChat(false);
 function cards(e){
  $('iname').textContent=e.name;$('ifreq').textContent=e.f;$('islogan').textContent=e.slogan;$('idesc').textContent=e.desc;
- $('host').innerHTML=`<b>${esc(e.host)}</b>${esc(e.bio)}`;
+ $('host').innerHTML=`${retrato(e)}<span><b>${esc(e.host)}</b>${esc(e.bio)}</span>`;
  poeRecados(e);
  const h=new Date().getHours(),horas=e.grid.map(g=>parseInt(g));let ja=horas.reduce((m,x,i)=>x<=h&&(m<0||x>horas[m])?i:m,-1);
  if(ja<0)ja=horas.indexOf(Math.max(...horas));
  $('grid').innerHTML=e.grid.map((g,i)=>`<li${i===ja?' class="ja"':''}><b>${g.slice(0,3)}</b><span>${g.slice(4)}</span>${i===ja?'<em>Agora</em>':''}</li>`).join('');
 }
-$('verFicha').onclick=()=>{const e=ESTACOES[cur],x=e.ficha,l=(i,t,c)=>`<div>${icone(i)}<dt>${t}</dt><dd>${c}</dd></div>`;
- $('ftitle').textContent=e.name;
- $('fbody').innerHTML='<dl>'+l('estilo','Estilos',x.estilos.map(t=>`<span class="tag">${esc(t)}</span>`).join(''))+l('humor','Humor da casa',esc(e.mood))+l('hora','Melhor horário para ouvir',esc(x.hora))+l('povo','Quem escuta',esc(x.publico))+l('sede','Estúdio',esc(x.sede))+l('bula','Contraindicação',esc(x.bula))+'</dl>';
- $('ficha').showModal()};
+$('verFicha').onclick=()=>{const e=ESTACOES[cur],x=e.ficha,l=(i,t,c)=>`<div><dt>${icone(i)}${t}</dt><dd>${c}</dd></div>`;
+ /* a cena se repete aqui: os ids internos ganham outro nome para não colidir com os da vitrola */
+ $('fbody').innerHTML=`<div class="fcapa">${cena(e).replace(/id="(\w+)"/g,'id="$1F"').replace(/url\(#(\w+)\)/g,'url(#$1F)').replace(/href="#(\w+)"/g,'href="#$1F"')}<span class="avatar">${logo(e)}</span><h3>${esc(e.name)}</h3><p class="freq">${esc(e.f)} FM · ${esc(e.genre)}</p><p>${esc(e.slogan)}</p></div>`+
+  `<dl class="fcorpo"><div class="fhost">${retrato(e)}<div><small>No microfone</small><b>${esc(e.host)}</b><p>${esc(e.bio)}</p></div></div>`+l('estilo','Estilos',x.estilos.map(t=>`<span class="tag">${esc(t)}</span>`).join(''))+l('humor','Humor da casa',esc(e.mood))+l('hora','Melhor horário para ouvir',esc(x.hora))+l('povo','Quem escuta',esc(x.publico))+l('sede','Estúdio',esc(x.sede))+l('bula','Contraindicação',esc(x.bula))+'</dl>';
+ $('ficha').showModal();$('fbody').scrollTop=0};
 /* "Nesta fita": a música atual e as próximas; o botão mostra a lista inteira */
 let tudo=false;
 const tempoTotal=l=>{const m=Math.round(l.reduce((t,f)=>t+f.duracao,0)/60);return m<60?m+' min':Math.floor(m/60)+'h'+String(m%60).padStart(2,'0')};
@@ -101,7 +102,7 @@ const espera=ms=>new Promise(r=>setTimeout(r,ms));
 function poeDisco(){
  const t=Player.tela,e=ESTACOES[t.k],ad=!!t.item.ad;viraDisco=false;
  if(discoRadio!==t.k){$('cena').innerHTML=cena(e);anim($('cena'),0);if(ad)$('label').innerHTML=capaRadio(e)}
- discoRadio=t.k;
+ discoRadio=t.k;$('tvLogo').innerHTML=logo(e);$('tvCores').innerHTML=e.espectro.map(c=>`<i style="background:${c}"></i>`).join('');
  if(!ad){$('art').innerHTML=capaFaixa(e,t.item);$('label').innerHTML=t.item.capa?capaRadio(e):capaFaixa(e,t.item);if(!document.body.classList.contains('troca'))anim($('art'),14)}
  $('adart').style.opacity=ad?1:0;
 }
@@ -165,13 +166,22 @@ $('play').onclick=alternar;
    O vídeo ainda está em desenvolvimento: mostra um aviso no lugar da vitrola e a rádio segue tocando. */
 let video=false;
 function modoVideo(sim){
- if(sim===video)return;video=sim;$('breve').hidden=!sim;document.body.classList.toggle('video',sim);
- $('mVideo').setAttribute('aria-pressed',sim);$('mAudio').setAttribute('aria-pressed',!sim);if(sim)anim($('breve'),14);
+ $('pista').style.setProperty('--v',+sim);if(sim===video)return;video=sim;$('breve').inert=!sim;document.body.classList.toggle('video',sim);
+ $('mVideo').setAttribute('aria-pressed',sim);$('mAudio').setAttribute('aria-pressed',!sim);
 }
-$('mVideo').onclick=()=>modoVideo(true);$('mAudio').onclick=$('voltar').onclick=()=>modoVideo(false);
+$('mVideo').onclick=()=>modoVideo(true);$('mAudio').onclick=()=>modoVideo(false);
+/* com o dedo: arrastar para a direita traz a TV, e para a esquerda traz a vitrola de volta */
+{const pista=$('pista');let g=null;
+ const solta=e=>{if(!g)return;const {puxou,d,v}=g,sim=e.type==='pointercancel'?video:puxou?(Math.abs(v)>.35?v>0:(video?1:0)+d>.5):video;g=null;pista.classList.remove('puxa');if(puxou)requestAnimationFrame(()=>modoVideo(sim))};
+ pista.onpointerdown=e=>{if(e.isPrimary&&!e.button)g={x:e.clientX,y:e.clientY,d:0,v:0,u:e.clientX,t:e.timeStamp,puxou:false}};
+ pista.onpointermove=e=>{if(!g)return;const x=e.clientX-g.x,y=e.clientY-g.y;
+  if(!g.puxou){if(Math.hypot(x,y)<8)return;if(Math.abs(y)>Math.abs(x)){g=null;return}g.puxou=true;pista.setPointerCapture(e.pointerId);pista.classList.add('puxa')}
+  g.v=(e.clientX-g.u)/Math.max(1,e.timeStamp-g.t);g.u=e.clientX;g.t=e.timeStamp;g.d=x/pista.clientWidth;
+  pista.style.setProperty('--v',Math.min(1,Math.max(0,(video?1:0)+g.d)))};
+ pista.onpointerup=pista.onpointercancel=solta;pista.ondragstart=e=>e.preventDefault()}
 /* ---------- janelas ---------- */
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
-document.querySelectorAll('#credits,#lab,#ficha').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
+document.querySelectorAll('#credits,#lab').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
 $('openCredits').onclick=()=>{
  const daRadio=e=>FAIXAS.filter(f=>f.radio===e.id);
  $('cbody').innerHTML='<p>Todas as músicas têm licença livre. Os arquivos foram convertidos para AAC e tiveram o volume e o silêncio das pontas ajustados, com fade no começo e no fim. As capas são ilustrações da própria rádio. Rádios, locutores, anunciantes e recados de ouvintes são fictícios.</p>'+
@@ -194,13 +204,15 @@ $('mute').onclick=()=>volume(vol,!mudo);
 const mod=n=>((n%N)+N)%N,desk=matchMedia('(min-width:769px)'),wh=$('wheel');
 /* computador: linha fina que acompanha a curva do spin, com uma seta em cada ponta */
 const trilho=document.createElement('div');trilho.id='trilho';trilho.setAttribute('aria-hidden','true');
-trilho.innerHTML='<svg aria-hidden="true"><mask id="vao" maskUnits="userSpaceOnUse" x="-20" y="-50" width="400" height="900"><path fill="#fff" d="M-20-50h400v900H-20z"/>'+'<circle/>'.repeat(VAGAS)+'</mask><g mask="url(#vao)"><path/></g></svg>'+[-1,1].map(d=>`<span data-d="${d}"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></span>`).join('');
-const vaos=[...trilho.querySelectorAll('circle')],SOBRA=22;let meio=0,raio=0;
+trilho.innerHTML='<svg aria-hidden="true"><mask id="vao" maskUnits="userSpaceOnUse" x="-20" y="-50" width="400" height="900"><path fill="#fff" d="M-20-50h400v900H-20z"/>'+'<circle/>'.repeat(VAGAS)+'</mask><g mask="url(#vao)"><path/></g></svg>';
+const vaos=[...trilho.querySelectorAll('circle')],SOBRA=22;let meio=0,raio=0,pontas=[];
 function poeTrilho(h){
  const it=passo-12;meio=h/2+SOBRA;raio=it/2+1;const X=d=>18+it/2+15*d*d,f=Math.min(2.68,(h/2+4)/passo),p=[];
  for(let i=0;i<=40;i++){const d=f*(i/20-1);p.push(X(d).toFixed(1)+' '+(meio+d*passo).toFixed(1))}
- trilho.querySelector('g path').setAttribute('d','M'+p.join('L'));trilho.firstChild.setAttribute('height',h+2*SOBRA);
- const g=Math.atan2(30*f,passo)*180/Math.PI;trilho.querySelectorAll('span').forEach(b=>{const s=+b.dataset.d;b.style.transform=`translate(${X(f)-16}px,${meio+s*f*passo-16+s*3}px) rotate(${s<0?g:180-g}deg)`});
+ /* a ponta da seta faz parte da mesma linha: nasce exatamente onde o arco termina e segue a inclinação dele */
+ const g=Math.atan2(passo,30*f),asa=9,seta=s=>{const x=X(f),y=meio+s*f*passo,r=k=>`${(x-asa*Math.cos(g+k*.62)).toFixed(1)} ${(y-s*asa*Math.sin(g+k*.62)).toFixed(1)}`;return `M${r(-1)}L${x.toFixed(1)} ${y.toFixed(1)}L${r(1)}`};
+ pontas=[-1,1].map(s=>[X(f),meio+s*f*passo]);
+ trilho.querySelector('g path').setAttribute('d','M'+p.join('L')+seta(-1)+seta(1));trilho.firstChild.setAttribute('height',h+2*SOBRA);
 }
 let passo=118,pos=0,alvo=0,mao=null,girando=0,dente=0;
 function arruma(){
@@ -230,11 +242,11 @@ $('tuner').addEventListener('click',e=>{if(e.target===$('tuner'))$('tuner').clos
 /* computador: dial aberto à esquerda e player acima do toca-discos; celular: player e seletor em tela cheia */
 function lugar(){
  if(desk.matches){$('tuner').close();document.querySelector('main>section:last-child').prepend($('console'));$('arc').append(trilho,wh);liga()}
- else{$('arc').prepend($('console'));$('tuner').insertBefore(wh,$('tuner').querySelector('.tip'));$('tuner').insertBefore(trilho,wh)}
+ else{$('arc').prepend($('console'));$('tuner').append(trilho,wh)}
 }
 desk.addEventListener('change',()=>{lugar();pinta()});
 /* as setas são só desenho: um toque nelas não pode cair na rádio vizinha */
-const naSeta=e=>[...trilho.querySelectorAll('span')].some(s=>{const r=s.getBoundingClientRect();return Math.hypot(e.clientX-r.x-r.width/2,e.clientY-r.y-r.height/2)<22});
+const naSeta=e=>{const r=trilho.getBoundingClientRect();return pontas.some(([x,y])=>Math.hypot(e.clientX-r.x-x,e.clientY-r.y-y)<22)};
 wh.onpointerdown=e=>{wh.setPointerCapture(e.pointerId);mao={y:e.clientY,p:pos,item:e.target.closest('.item'),go:e.target.closest('.go'),last:e.clientY,t:e.timeStamp,v:0,moveu:false,seta:naSeta(e)}};
 wh.onpointermove=e=>{if(!mao)return;const dt=Math.max(1,e.timeStamp-mao.t);mao.v=(e.clientY-mao.last)/dt;mao.last=e.clientY;mao.t=e.timeStamp;if(Math.abs(e.clientY-mao.y)>6)mao.moveu=true;pos=mao.p-(e.clientY-mao.y)/passo};
 wh.onpointerup=wh.onpointercancel=e=>{if(!mao)return;if(mao.seta&&!mao.moveu){mao=null;return}if(e.type==='pointerup')acende();

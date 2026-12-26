@@ -137,9 +137,18 @@ a{color:#3549a8;text-underline-offset:3px}#credits li a{display:inline-block;pad
 .link{min-height:44px;font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
 .topico{border-top:1px solid #e2e5ef;margin-top:12px;padding-top:18px}.topico+.topico{margin-top:18px}
 .topico h4{display:flex;align-items:center;gap:10px;font-size:16px;margin-bottom:8px}.ico{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.topico p,#grid{padding-left:32px}#host b{color:var(--ink)}
+.topico p,#grid{padding-left:32px}#host b{color:var(--ink)}.retrato{display:block;flex:none;width:76px;height:76px;border-radius:50%;box-shadow:0 0 0 3px #fff,0 8px 18px -6px #23264a80}#host{display:flex;gap:16px;align-items:center;padding:4px 0 6px 3px}
 #grid li{border:0;padding:5px 0;display:flex;gap:12px;align-items:center}#grid b{width:34px;flex:none;font-variant-numeric:tabular-nums}#grid em{font-style:normal;font-size:12px;font-weight:700;background:var(--ink);color:#fff;border-radius:99px;padding:3px 10px;margin-left:auto}
-#ficha dl{margin-top:8px}#ficha dl>div{display:grid;grid-template-columns:22px 1fr;gap:2px 14px;padding:14px 0;border-top:1px solid #e2e5ef}#ficha dl>div:first-child{border:0}#ficha dt{font-weight:700;font-size:15px}#ficha dd{grid-column:2;font-size:15px;line-height:1.55;color:var(--mute)}
+/* ficha em tela cheia: a barra de cima fica parada e só o conteúdo rola */
+#ficha{padding:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;box-shadow:none;overflow:hidden;background:var(--bg)}#ficha[open]{display:flex;flex-direction:column;animation:sobe .5s var(--ease)}@keyframes sobe{from{transform:translateY(40px);opacity:0}}
+.fbarra{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px 20px;background:var(--card);box-shadow:0 1px #e2e5ef;z-index:1}.fbarra h2{margin:0;font-size:18px;text-align:left}.fbarra button{width:44px;height:44px;flex:none;border-radius:50%;background:#eef0f6}.fbarra svg{width:20px;height:20px;display:block;margin:auto}
+#fbody{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;outline:0}
+.fcapa{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:44px 24px 76px;overflow:hidden}.fcapa>svg{position:absolute;inset:0;width:100%;height:100%}.fcapa:after{content:"";position:absolute;inset:0;background:linear-gradient(#e5e6f373,#e5e6f3b3 55%,var(--bg))}.fcapa>*:not(svg){position:relative;z-index:1}
+.fcapa .avatar{width:112px;height:112px}.fcapa h3{margin:18px 0 0;font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1.1}#ficha .fcapa p{margin:6px 0 0;font-size:16px;line-height:1.45;color:var(--ink)}#ficha .fcapa .freq{font-weight:700}
+.fcorpo{width:min(920px,100%);margin:-48px auto 0;padding:0 16px calc(40px + env(safe-area-inset-bottom,0px));position:relative;z-index:1;display:grid;gap:14px}
+.fcorpo>*{margin:0;background:var(--card);border-radius:26px;padding:22px;box-shadow:var(--up)}.fhost{display:flex;gap:20px;align-items:center}.fhost .retrato{width:104px;height:104px}.fhost small{display:block;font-size:14px;color:var(--mute)}.fhost b{display:block;font-size:21px;letter-spacing:-.025em;line-height:1.2;margin:2px 0 6px}#ficha .fhost p{margin:0;font-size:16px;line-height:1.5;color:#4b505e}
+.fcorpo dt{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px}.fcorpo dd{margin-top:8px;font-size:17px;line-height:1.5;color:#4b505e}.fcorpo .tag{font-size:15px;padding:6px 14px}
+@media(min-width:769px){.fcorpo{grid-template-columns:1fr 1fr;gap:18px}.fhost{grid-column:1/-1;padding:28px 32px}.fhost .retrato{width:128px;height:128px}.fcorpo>div{padding:26px 28px}.fcapa{padding:60px 24px 96px}.fbarra{padding-left:28px;padding-right:24px}}
 .tag{display:inline-block;background:#eef0f6;color:var(--ink);border-radius:99px;padding:4px 12px;margin:5px 6px 0 0;font-size:14px}
 #recados li{display:flex;gap:14px;padding:14px 0;align-items:flex-start}#recados li:last-child{padding-bottom:0}.av{width:52px;height:52px;flex:none;border-radius:50%;box-shadow:0 0 0 3px #fff,0 6px 14px -4px #23264a66}
 #recados b{color:var(--ink);font-size:15px}#recados small{display:block;font-size:13px}#recados p{color:var(--ink);font-size:15px;margin-top:4px}
@@ -165,7 +174,7 @@ header{justify-content:flex-start;gap:20px;position:relative;z-index:2}
 /* ---------- palco: cenário, vitrola ou vídeo ---------- */
 .palco{position:relative;margin:-26px -26px 0;padding:20px 9.5% 30px;border-radius:36px 36px 0 0;overflow:hidden}
 #cena{position:absolute;inset:0;-webkit-mask:linear-gradient(#000 78%,#0000);mask:linear-gradient(#000 78%,#0000)}#cena svg{width:100%;height:100%;display:block}
-.palco .stage{margin-top:14px}.video .stage{display:none}
+.palco .stage{margin-top:14px}
 .modo{position:relative;z-index:1;display:flex;width:max-content;margin:0 auto;padding:4px;border-radius:99px;background:#ffffffc7;box-shadow:0 1px 2px #3a3d5c1f,0 6px 16px -8px #3a3d5c40}
 .modo button{height:44px;padding:0 20px;border-radius:99px;font-size:14px;font-weight:700;color:var(--mute)}.modo [aria-pressed=true]{background:var(--ink);color:#fff}
 .card>h2{margin-top:14px}
@@ -190,19 +199,24 @@ html,body{overflow-x:clip}
 /* ---------- troca de disco ---------- */
 .platter{perspective:900px}#vira{position:absolute;inset:0;transform-style:flat;will-change:transform}
 .troca #arm,.troca.playing #arm{transform:rotate(-6deg);transition-duration:.42s}
-.tip{padding:4px 16px calc(24px + env(safe-area-inset-bottom,0px))}
-#tuner #wheel{margin:22px 0}#trilho{pointer-events:none;display:flow-root;position:relative;height:0;flex:none}#trilho>svg{position:absolute;left:0;top:0;width:100%;overflow:visible;pointer-events:none}#trilho g path{fill:none;stroke:#b9bfd3;stroke-width:1.500}
-#trilho span{position:absolute;left:0;top:0;width:32px;height:32px;color:#9299b0}#trilho span svg{width:18px;height:18px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#tuner .tip{margin:0;padding:2px 16px 6px;font-size:14px;line-height:1.4}
+#tuner #wheel{margin:22px 0 calc(34px + env(safe-area-inset-bottom,0px))}#trilho{pointer-events:none;display:flow-root;position:relative;height:0;flex:none}#trilho>svg{position:absolute;left:0;top:0;width:100%;overflow:visible;pointer-events:none}#trilho g path{fill:none;stroke:#a9b0c8;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.500}
 @media(min-width:769px){#arc #wheel{margin:22px 0;height:clamp(410px,calc(100vh - 250px),580px)}}
 .go:disabled{pointer-events:none;cursor:inherit;background:none;box-shadow:none;color:var(--ink);opacity:1}.go:disabled:before{content:'';display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:50%;background:#e8402b}
 .go.volta{width:92px;padding:0 6px;margin-right:14px;line-height:1.15;font-size:13px;font-weight:700;background:var(--ink);color:#fff;box-shadow:0 6px 14px -6px #1112168c}
 @media(max-width:768px){.item.sel{gap:12px}.item.sel small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.3}}
 @media(max-width:360px){.item.sel{gap:9px}.item.sel b{font-size:13px;white-space:nowrap}.item.sel small{-webkit-line-clamp:1}.go.volta{width:82px;font-size:12px;margin-right:10px}}
-/* ---------- vídeo em desenvolvimento ---------- */
-.video .stage{display:block;visibility:hidden}.stage{position:relative}
-#breve{position:absolute;z-index:1;inset:74px 0 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:0 11%}#breve[hidden]{display:none}
-#breve b{font-size:20px;letter-spacing:-.02em;line-height:1.2}#breve p{font-size:15px;line-height:1.5;max-width:30ch}#breve .pill{flex:none;height:48px;padding:0 24px;margin-top:6px;justify-content:center}
-#breve:before{content:'';position:absolute;z-index:-1;inset:0 7%;border-radius:28px;background:#ffffffd9;box-shadow:var(--up)}
+/* ---------- vídeo em desenvolvimento: a TV e a vitrola dividem o mesmo trilho ---------- */
+.pista{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none}.pista .stage,#breve{translate:calc(var(--v,0)*125%) 0;transition:translate .75s var(--ease),visibility 0s}#breve{position:absolute;inset:0;translate:calc((var(--v,0) - 1)*125%) 0;visibility:hidden;transition:translate .75s var(--ease),visibility 0s .75s}
+.video #breve,.puxa #breve{visibility:visible;transition-delay:0s}.video .stage{visibility:hidden;transition-delay:0s,.75s}.puxa .stage{visibility:visible}.puxa .stage,.puxa #breve{transition:none}
+#breve{container-type:inline-size}.tv{position:absolute;inset:6% 5%;padding:3.4cqw;display:flex;gap:3.4cqw;border-radius:8cqw 8cqw 6cqw 6cqw;background:linear-gradient(150deg,#fff,#e8eaf1);box-shadow:0 22px 30px -16px #262a4766,inset 0 2px #fff,inset 0 -5px 9px #6b70941f}
+.tv:before,.tv:after{content:"";position:absolute;z-index:-1;bottom:-3.6cqw;width:9cqw;height:6cqw;border-radius:0 0 2cqw 2cqw;background:#c9cddb}.tv:before{left:16%}.tv:after{right:16%}
+.tela{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4cqw;padding:0 4cqw 5cqw;text-align:center;color:#fff;border-radius:5.4cqw/6cqw;overflow:hidden;background:radial-gradient(90% 80% at 50% 30%,#34374a,#15161c);box-shadow:inset 0 0 0 .8cqw #0d0e12,inset 0 0 6cqw #000}
+.tela:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(#ffffff0d 0 1px,#0000 1px 4px)}.tela:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#ffffff24,#0000 38%)}
+.tela .avatar{width:17cqw;height:17cqw;box-shadow:0 0 0 .7cqw #fff}.tela b{font-size:max(17px,5cqw);letter-spacing:-.025em;line-height:1.2;margin-top:1cqw}.tela p{font-size:max(13px,3.1cqw);line-height:1.35;color:#d5d8e4}
+.tela u{position:absolute;left:0;right:0;bottom:0;height:4cqw;display:flex}.tela u i{flex:1}
+.botoes{flex:none;width:11cqw;display:flex;flex-direction:column;align-items:center;gap:3cqw;padding-top:2cqw}.botoes i{width:8cqw;height:8cqw;border-radius:50%;background:linear-gradient(#d9c18a 0 0) 50% 18%/.8cqw 2.4cqw no-repeat,linear-gradient(150deg,#fff,#d6d9e5);box-shadow:0 1cqw 2cqw #2c2f4a40,inset 0 0 0 1px #fff}.botoes i+i{rotate:55deg}.botoes s{flex:1;width:8cqw;margin-bottom:2cqw;background:repeating-linear-gradient(#aab0c4 0 .7cqw,#0000 .7cqw 2cqw)}
+.video .tela .avatar{animation:respira 2.4s ease-in-out infinite alternate}
 /* ---------- topo: mudo no lugar do avançar e espectro com o degradê de cada rádio ---------- */
 @property --e1{syntax:'<color>';inherits:true;initial-value:#111216}@property --e2{syntax:'<color>';inherits:true;initial-value:#4d5267}@property --e3{syntax:'<color>';inherits:true;initial-value:#7d8499}@property --e4{syntax:'<color>';inherits:true;initial-value:#a8aeba}
 #console{height:auto;gap:18px}#mute{padding:0;min-width:0}#mute svg{fill:none}#mute.m{background:var(--ink);color:#fff}
@@ -230,7 +244,7 @@ html,body{overflow-x:clip}
 #estilo,#mute{background:#ffffffb8;box-shadow:0 2px 8px #3a3d5c14}#mute.m{background:var(--ink)}
 @media(max-width:480px){#console{padding:18px 6px 10px}#luz{inset:-20px -16px -10px}}
 .semvol .vol{display:none}@media(min-width:769px){.bars{height:80px}.bars i{width:6px}}
-@media(max-width:500px){#breve{inset:66px 0 14px;gap:7px}#breve b{font-size:17px}#breve p{font-size:14px;line-height:1.4}}@media(max-width:360px){#breve{gap:5px;padding:0 9%}#breve b{font-size:15px}#breve p{font-size:12.5px}#breve .pill{height:44px;margin-top:2px}}
+@media(max-width:500px){.tv{inset:6% 1% 3%}.tela .avatar{width:18cqw;height:18cqw}}@media(max-width:380px){.fhost{gap:14px}.fhost .retrato{width:78px;height:78px}}
 
 /* ---------- recados e chat ---------- */
 #comunidade .modo{margin-bottom:20px;background:#eef0f6;box-shadow:none}#maisRecados{display:block;width:100%;margin-top:18px;background:#eef0f6;box-shadow:none}
@@ -276,12 +290,12 @@ html,body{overflow-x:clip}
  <div class="card">
   <div class="palco"><div id="cena"></div>
    <div class="modo" role="group" aria-label="O que mostrar"><button id="mAudio" aria-pressed="true">Vitrola</button><button id="mVideo" aria-pressed="false">Vídeo</button></div>
-  <div class="stage">
+  <div class="pista" id="pista"><div class="stage">
    <div class="deck"><i class="rca" style="left:22%"></i><i class="rca" style="left:30%"></i>
     <div class="platter"><div id="vira"><div id="vinyl"><div id="label"></div></div><div id="sheen"></div></div></div><div id="arm"></div><span class="led"></span></div>
    <div id="cover"><div id="art"></div><div id="adart"></div></div>
   </div>
-   <div id="breve" role="status" hidden><b>Modo vídeo em desenvolvimento</b><p>A rádio continua tocando. Por enquanto, fique com a versão em áudio.</p><button class="pill dark" id="voltar">Voltar para a vitrola</button></div>
+   <div id="breve" role="status" inert><div class="tv"><div class="tela"><span class="avatar" id="tvLogo"></span><b>Vídeo em breve</b><p>A rádio continua tocando.</p><u id="tvCores"></u></div><div class="botoes"><i></i><i></i><s></s></div></div></div></div>
   </div>
   <h2 id="title" aria-live="polite"></h2><p id="sub"></p>
   <div id="time"><span id="now">0:00</span><u><s id="bar"></s></u><span id="total">0:00</span></div>
@@ -302,10 +316,10 @@ html,body{overflow-x:clip}
 </section>
 </main>
 <footer><p>Spin Deck. Rádios de mentira, músicas de verdade.</p><button class="link" id="openCredits">Créditos</button></footer>
-<dialog id="tuner" aria-label="Sintonizar estação"><div class="thead"><b>Sintonizar</b></div><div id="wheel"></div><p class="tip">Deslize e solte: a rádio já começa a tocar</p></dialog>
+<dialog id="tuner" aria-label="Sintonizar estação"><div class="thead"><b>Sintonizar</b></div><p class="tip">Deslize e solte: a rádio já começa a tocar</p><div id="wheel"></div></dialog>
 <dialog id="cheia" aria-label="Chat em tela cheia" tabindex="-1" autofocus><div class="cbarra"><span class="avatar" id="cheiaLogo"></span><div><b><span id="cheiaNome"></span> <em>Simulado</em></b><small id="cheiaMusica"></small></div><button id="cheiaPlay"></button><button data-close aria-label="Fechar o chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6L6 18"/></svg></button></div></dialog>
 <dialog id="credits" aria-labelledby="ctitle"><div class="dhead"><h2 id="ctitle">Créditos</h2><button data-close aria-label="Fechar">✕</button></div><div id="cbody"></div></dialog>
-<dialog id="ficha" aria-labelledby="ftitle"><div class="dhead"><h2 id="ftitle"></h2><button data-close aria-label="Fechar">✕</button></div><div id="fbody"></div></dialog>
+<dialog id="ficha" aria-labelledby="ftitle"><div class="fbarra"><h2 id="ftitle">Ficha completa</h2><button data-close aria-label="Fechar a ficha"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="fbody" tabindex="-1" autofocus></div></dialog>
 <div id="ligar" role="status" hidden>Toque na tela para ligar a rádio</div>
 <!-- Lab de Teste: fora da vista do ouvinte. Abre com #lab no endereço ou Shift+L. -->
 <dialog id="lab" aria-labelledby="ltitle"><div class="dhead"><h2 id="ltitle">Lab de Teste</h2><button data-close aria-label="Fechar">✕</button></div>
@@ -317,7 +331,7 @@ html,body{overflow-x:clip}
 <script src="estacoes.js"></script>
 <script src="recados.js"></script>
 <script src="faixas.js"></script>
-<script src="cenas.js"></script>
+<script src="cenas.js"></script><script src="radialistas.js"></script>
 <script src="player.js"></script>
 <script src="tela.js"></script>
 <script src="chat.js"></script>

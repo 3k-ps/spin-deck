@@ -450,17 +450,16 @@ O site é formado só por arquivos estáticos: abra `index.html` por um servidor
 | [Vibrant Life](https://freemusicarchive.org/music/Ketsa/upbeat-street/vibrant-life/) | Ketsa | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [Circles Round the Sun](https://freemusicarchive.org/music/mr-smith/streamliner/circles-round-the-sun/) | Mr Smith | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
-### Rádio Naftalina (10)
+### Rádio Naftalina (9)
 
 | Música | Artista | Licença |
 | --- | --- | --- |
 | [Isto É Bom](https://archive.org/details/xisto-bahia-isto-e-bom-1902) | Bahiano | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
 | [Perdão, Emília](https://archive.org/details/o-gondoleiro-do-amor) | Mário Pinheiro | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
 | [Corta-Jaca](https://archive.org/details/o-gondoleiro-do-amor) | Pepa Delgado e Mário Pinheiro | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
-| [Rasga o Coração (Iara)](https://archive.org/details/o-gondoleiro-do-amor) | Mário Pinheiro | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
+| [Rasga o Coração (Iara)](https://archive.org/details/o-gondoleiro-do-amor) | Intérprete não identificado | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
 | [A Conquista do Ar (Santos Dumont)](https://archive.org/details/xisto-bahia-isto-e-bom-1902) | Banda da Casa Edison | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
 | [Os Colarinhos](https://archive.org/details/xisto-bahia-isto-e-bom-1902) | Bahiano | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
 | [Na Casa Branca da Serra](https://archive.org/details/xisto-bahia-isto-e-bom-1902) | Cadete | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
-| [A Mulher É o Diabo de Saias](https://archive.org/details/o-gondoleiro-do-amor) | Mário Pinheiro | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
 | [Primeiro Amor](https://archive.org/details/xisto-bahia-isto-e-bom-1902) | Patápio Silva | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
 | [Casinha Pequenina](https://archive.org/details/o-gondoleiro-do-amor) | Mário Pinheiro | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |

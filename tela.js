@@ -135,9 +135,9 @@ function pinta(msg=''){
   if(discoRadio!==cur&&discoRadio>=0)trocaDisco();else if(!viraDisco)poeDisco();
   $('title').textContent=t.item.titulo;$('sub').textContent=t.item.artista;anim($('title'),10);
  }
- if(cur!==vistaRadio){vistaRadio=cur;todosRecados=false;$('cdisc').innerHTML=logo(e);$('cname').textContent=e.name;$('cmeta').textContent=e.genre;tudo=false;cards(e);anim($('cname'),20,60);anim($('cmeta'),14,120)}
+ if(cur!==vistaRadio){vistaRadio=cur;todosRecados=false;$('cdisc').innerHTML=logo(e);$('console').style.setProperty('--cor',e.cor);$('cname').textContent=e.name;$('cmeta').textContent=e.genre;tudo=false;cards(e);anim($('cname'),20,60);anim($('cmeta'),14,120)}
  if(!tudo&&chave!==fitaVista||fitaVista.split('|')[0]!==String(cur)){fita(e,t.item)}fitaVista=chave;
- marca(t.item);if(window.Chat)Chat.segue(cur,chave);
+ pedeRitmo(Player.proximas[0]);marca(t.item);if(window.Chat)Chat.segue(cur,chave);
  const r=Player.falta;$('inext').textContent=ad?'No ar: intervalo comercial':r?`Comercial em ${r} ${r===1?'música':'músicas'}`:'Comercial logo depois desta música';
  if('mediaSession'in navigator&&on){
   bloqueio(e,t.item);navigator.mediaSession.playbackState='playing';
@@ -192,17 +192,28 @@ sl.addEventListener('wheel',e=>{e.preventDefault();volume(vol-Math.sign(e.deltaY
 $('mute').onclick=()=>volume(vol,!mudo);
 /* ---------- dial ---------- */
 const mod=n=>((n%N)+N)%N,desk=matchMedia('(min-width:769px)'),wh=$('wheel');
+/* computador: linha fina que acompanha a curva do spin, com uma seta em cada ponta */
+const trilho=document.createElement('div');trilho.id='trilho';trilho.setAttribute('aria-hidden','true');
+trilho.innerHTML='<svg aria-hidden="true"><mask id="vao" maskUnits="userSpaceOnUse" x="-20" y="-50" width="400" height="900"><path fill="#fff" d="M-20-50h400v900H-20z"/>'+'<circle/>'.repeat(VAGAS)+'</mask><g mask="url(#vao)"><path/></g></svg>'+[-1,1].map(d=>`<span data-d="${d}"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></span>`).join('');
+const vaos=[...trilho.querySelectorAll('circle')],SOBRA=22;let meio=0,raio=0;
+function poeTrilho(h){
+ const it=passo-12;meio=h/2+SOBRA;raio=it/2+1;const X=d=>18+it/2+15*d*d,f=Math.min(2.68,(h/2+4)/passo),p=[];
+ for(let i=0;i<=40;i++){const d=f*(i/20-1);p.push(X(d).toFixed(1)+' '+(meio+d*passo).toFixed(1))}
+ trilho.querySelector('g path').setAttribute('d','M'+p.join('L'));trilho.firstChild.setAttribute('height',h+2*SOBRA);
+ const g=Math.atan2(30*f,passo)*180/Math.PI;trilho.querySelectorAll('span').forEach(b=>{const s=+b.dataset.d;b.style.transform=`translate(${X(f)-16}px,${meio+s*f*passo-16+s*3}px) rotate(${s<0?g:180-g}deg)`});
+}
 let passo=118,pos=0,alvo=0,mao=null,girando=0,dente=0;
 function arruma(){
  itens.forEach((e,i)=>{const d=naRoda(i-pos),a=Math.abs(d);
   e.style.transform=`translate(${Math.min(170,15*d*d)}px,${d*passo+Math.sign(d)*Math.min(1,a)*4}px) rotate(${d*10}deg) scale(${1-a*.07})`;
   e.style.opacity=Math.max(0,Math.min(1-a*.2,(2.6-a)*1.8));e.style.visibility=a>2.58?'hidden':'';e.style.zIndex=9-Math.round(a);
-  e.classList.toggle('sel',a<.4)});
+  e.classList.toggle('sel',a<.4);
+  const v=vaos[i];v.setAttribute('cx',18+raio+Math.min(170,15*d*d));v.setAttribute('cy',meio+d*passo+Math.sign(d)*Math.min(1,a)*4);v.setAttribute('r',Math.max(0,(raio-2)*(1-a*.07)*Math.min(1,(2.6-a)*4)))});
  const n=Math.round(pos);if(n!==dente){dente=n;if(!mudo)Player.clique()}
 }
 /* distância até o centro, dando a volta na roda */
 const naRoda=n=>((n+VAGAS/2)%VAGAS+VAGAS)%VAGAS-VAGAS/2;
-const mede=()=>{const h=wh.clientHeight;if(!h)return;passo=Math.max(66,Math.min(116,h/5.15));wh.style.setProperty('--item',passo-12+'px')};addEventListener('resize',mede);
+const mede=()=>{const h=wh.clientHeight;if(!h)return;passo=Math.max(66,Math.min(116,h/5.15));wh.style.setProperty('--item',passo-12+'px');poeTrilho(h)};addEventListener('resize',mede);
 let giroEm=0;
 function gira(t){
  if(!$('tuner').open&&!desk.matches){girando=0;return}
@@ -218,13 +229,15 @@ $('tuner').addEventListener('close',()=>{if(viraDisco)trocaDisco()});
 $('tuner').addEventListener('click',e=>{if(e.target===$('tuner'))$('tuner').close()});
 /* computador: dial aberto à esquerda e player acima do toca-discos; celular: player e seletor em tela cheia */
 function lugar(){
- if(desk.matches){$('tuner').close();document.querySelector('main>section:last-child').prepend($('console'));$('arc').append(wh);liga()}
- else{$('arc').prepend($('console'));$('tuner').insertBefore(wh,$('tuner').querySelector('.tip'))}
+ if(desk.matches){$('tuner').close();document.querySelector('main>section:last-child').prepend($('console'));$('arc').append(trilho,wh);liga()}
+ else{$('arc').prepend($('console'));$('tuner').insertBefore(wh,$('tuner').querySelector('.tip'));$('tuner').insertBefore(trilho,wh)}
 }
 desk.addEventListener('change',()=>{lugar();pinta()});
-wh.onpointerdown=e=>{wh.setPointerCapture(e.pointerId);mao={y:e.clientY,p:pos,item:e.target.closest('.item'),go:e.target.closest('.go'),last:e.clientY,t:e.timeStamp,v:0,moveu:false}};
+/* as setas são só desenho: um toque nelas não pode cair na rádio vizinha */
+const naSeta=e=>[...trilho.querySelectorAll('span')].some(s=>{const r=s.getBoundingClientRect();return Math.hypot(e.clientX-r.x-r.width/2,e.clientY-r.y-r.height/2)<22});
+wh.onpointerdown=e=>{wh.setPointerCapture(e.pointerId);mao={y:e.clientY,p:pos,item:e.target.closest('.item'),go:e.target.closest('.go'),last:e.clientY,t:e.timeStamp,v:0,moveu:false,seta:naSeta(e)}};
 wh.onpointermove=e=>{if(!mao)return;const dt=Math.max(1,e.timeStamp-mao.t);mao.v=(e.clientY-mao.last)/dt;mao.last=e.clientY;mao.t=e.timeStamp;if(Math.abs(e.clientY-mao.y)>6)mao.moveu=true;pos=mao.p-(e.clientY-mao.y)/passo};
-wh.onpointerup=wh.onpointercancel=e=>{if(!mao)return;if(e.type==='pointerup')acende();
+wh.onpointerup=wh.onpointercancel=e=>{if(!mao)return;if(mao.seta&&!mao.moveu){mao=null;return}if(e.type==='pointerup')acende();
  if(mao.moveu)alvo=Math.round(pos-(e.timeStamp-mao.t<90?Math.max(-2,Math.min(2,mao.v))*1.1:0));
  else if(mao.go&&e.type==='pointerup'){const g=mao.go;mao=null;ouvir(g);return}
  else{const d=mao.item?Math.round(naRoda(mao.item.vaga-pos)):0;
@@ -253,17 +266,54 @@ $('lEnd').onclick=()=>Player.lab.fim();$('lNext').onclick=()=>Player.proxima();$
 $('upM').onchange=e=>e.target.files[0]&&Player.lab.musica(e.target.files[0]);$('upC').onchange=e=>e.target.files[0]&&Player.lab.comercial(e.target.files[0]);
 const peloEndereco=()=>{if(location.hash==='#lab')abreLab()};addEventListener('hashchange',peloEndereco);
 /* ---------- animação viva ---------- */
-/* cada barra acompanha a sua faixa de som, do grave (centro) ao agudo (pontas), medida contra o próprio pico recente */
-const faixaDe=Array.from({length:18},(_,d)=>Math.round(Math.max(d+1,1.8*1.27**d))),picos=new Float32Array(18).fill(60);
-let esperando=0,vel=0,ang=0,antes=0,F;
+/* O ritmo de cada música já vem medido do próprio áudio (pasta ritmo/): 12 faixas de som, do grave ao agudo, 20 vezes por segundo.
+   Assim as ondas seguem a batida em qualquer aparelho, inclusive no iPhone, onde a página não pode ler o som enquanto toca. */
+const RITMO=window.RITMO={},pedidos=new Set(),LETRAS='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_',VALOR=Object.fromEntries([...LETRAS].map((c,i)=>[c,i/63]));
+const chaveRitmo=item=>item.arquivo.split('/').pop().replace(/\.\w+$/,'');
+function pedeRitmo(item){if(!item||!/^(audio|comerciais)\//.test(item.arquivo))return;const k=chaveRitmo(item);if(pedidos.has(k))return;pedidos.add(k);
+ const c=document.createElement('script');c.src=`ritmo/${k}.js`;c.onerror=()=>{c.remove();setTimeout(()=>pedidos.delete(k),5000)};c.onload=()=>c.remove();document.head.append(c)}
+const faixas=new Float32Array(12);let relTempo=-1,relEm=0;
+function leRitmo(x,on,t){
+ pedeRitmo(x.item);
+ /* o relógio do áudio anda aos saltos em alguns celulares; entre um salto e outro, o tempo é estimado */
+ if(x.tempo!==relTempo){relTempo=x.tempo;relEm=t}
+ const r=RITMO[chaveRitmo(x.item)];if(!on||!r){for(let b=0;b<12;b++)faixas[b]*=.86;return}
+ const q=(x.tempo+Math.min(.3,(t-relEm)/1000))*20,n=r.length/12,a=Math.min(n-1,q|0),p=Math.min(n-1,a+1),m=q-(q|0);
+ for(let b=0;b<12;b++)faixas[b]=VALOR[r[a*12+b]]*(1-m)+VALOR[r[p*12+b]]*m;
+}
+let esperando=0,vel=0,ang=0,antes=0;
 const rolos=[...document.querySelectorAll('.reel circle')],barras=[...$('wave').children];
+/* ---------- estilos da onda: barras, pontos, onda e fitas, sempre no degradê da rádio ---------- */
+const ONDAS=[['Barras','<path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/>'],
+ ['Pontos','<path stroke-width="3" d="M5 12h.01M12 5h.01M12 12h.01M12 19h.01M19 12h.01M8.500 8.500h.01M8.500 15.500h.01M15.500 8.500h.01M15.500 15.500h.01"/>'],
+ ['Onda','<path fill="currentColor" stroke-linejoin="round" d="M2 12c4 0 4-7 7-7s3 4 5 4 3-2 8 3c-5 5-6 3-8 3s-2 4-5 4-3-7-7-7z"/>'],
+ ['Fitas','<path d="M2 12c4-11 6-11 10 0s6 11 10 0M2 12c4-5 6-5 10 0s6 5 10 0M2 12c4 8 6 8 10 0s6-8 10 0"/>']];
+$('wave').insertAdjacentHTML('beforeend','<svg viewBox="0 0 360 88" preserveAspectRatio="none"><linearGradient id="grau" gradientUnits="userSpaceOnUse" x1="0" x2="360">'+[1,2,3,4].map(i=>`<stop offset="${(i-1)/3}" style="stop-color:var(--e${i})"/>`).join('')+'</linearGradient>'+rep(5,()=>'<path/>')+'</svg>');
+const tracos=[...$('wave').querySelectorAll('path')];let onda=0;
+function poeOnda(n){onda=(n%4+4)%4;const [nome,i]=ONDAS[onda],b=$('estilo');$('wave').dataset.estilo=onda;b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${i}</svg>`;b.title='Estilo da onda: '+nome;b.setAttribute('aria-label',`Estilo da onda: ${nome}. Toque para trocar`);try{localStorage.setItem('onda',onda)}catch{}}
+$('estilo').onclick=()=>{poeOnda(onda+1);anim($('wave'),0)};
+{let n=0;try{n=+localStorage.getItem('onda')||0}catch{}poeOnda(n)}
+const curva=p=>p.map(([x,y],i)=>i?`Q${p[i-1][0].toFixed(1)} ${p[i-1][1].toFixed(1)} ${((x+p[i-1][0])/2).toFixed(1)} ${((y+p[i-1][1])/2).toFixed(1)}`:`${x} ${y}`).join('')+`L${p.at(-1)[0]} ${p.at(-1)[1].toFixed(1)}`;
+const media=(a,b)=>{let s=0;for(let i=a;i<b;i++)s+=faixas[i];return s/(b-a)};
+let fase=0,brilho=0;
+function desenha(alturas,t,dt){
+ const grave=media(0,4),medio=media(4,8),agudo=media(8,12);fase+=dt*(.5+2.2*(grave+medio)/2);
+ if(onda===2)[[grave,1.5,.5],[medio,2.5,-.8],[agudo,4.5,1.2]].forEach(([e,f,v],j)=>{
+  const lado=s=>Array.from({length:61},(_,i)=>{const u=i/60;return[u*360,44+s*(.9+43*Math.min(1,e*1.25)*Math.sin(Math.PI*u)**1.5*Math.abs(Math.sin(Math.PI*f*(u-.5)+fase*v+(j?0:Math.PI/2)))**1.3)]});
+  tracos[j].setAttribute('d','M'+curva(lado(-1))+'L'+curva(lado(1).reverse())+'Z')});
+ else tracos.forEach((c,j)=>{const e=[grave,medio,(grave+medio)/2,agudo,(medio+agudo)/2][j]*.8+grave*.2;
+  c.setAttribute('d','M'+curva(Array.from({length:61},(_,i)=>{const u=i/60;return[u*360,44+42*Math.min(1,e*1.3)*Math.sin(Math.PI*u)**1.2*Math.sin(u*(15+j*2.5)+j*.9-fase*(2.2+j*.35))]})))});
+}
 function quadro(t){
  const dt=Math.min(.05,(t-antes)/1000);antes=t;const x=Player.tela,on=x.tocando&&!x.carregando;
  {const gira=on&&!semMov.matches&&!document.body.classList.contains('troca');vel+=((gira?200:0)-vel)*Math.min(1,dt*(gira?2.5:on?5:1.4))}ang=(ang+vel*dt)%360;
  $('vinyl').style.transform=`rotate(${ang}deg)`;$('sheen').style.transform=`rotate(${Math.sin(ang*Math.PI/180)*7}deg)`;
  rolos.forEach(r=>r.style.transform=`rotate(${ang}deg)`);
- const an=Player.analyser;if(!an)F=null;else{F||=new Uint8Array(an.frequencyBinCount);an.getByteFrequencyData(F);faixaDe.forEach((b,d)=>picos[d]=Math.max(45,picos[d]-dt*12,F[b]))}
- barras.forEach((el,i)=>{const d=Math.abs(i-17.5),v=!on?.1:F?(F[faixaDe[d|0]]/picos[d|0])**2.2:Player.direto?.55+.26*Math.sin(t/190+i*1.7)+.16*Math.sin(t/83+i*2.9):.1;el.style.transform=`scaleY(${Math.max(.08,v*(1.12-d/40))})`});
+ leRitmo(x,on,t);
+ {const g=media(0,4);brilho+=((on?.1+g*.3:0)-brilho)*Math.min(1,dt*(on&&g*.3+.1>brilho?12:3));$('luz').style.opacity=brilho.toFixed(3);$('luz').style.transform=semMov.matches?'':`scale(${(.92+brilho*.4).toFixed(3)})`}
+ /* grave no centro, agudo nas pontas */
+ const alturas=barras.map((el,i)=>{const d=Math.floor(Math.abs(i-17.5))*11/17,b=d|0,v=faixas[b]+(faixas[Math.min(11,b+1)]-faixas[b])*(d-b);return Math.min(1,Math.max(.08,v**.85*(1.05-.3*Math.sin(i*2.4)**2)))});
+ if(onda<2)barras.forEach((el,i)=>{const a=onda?(2*Math.round(alturas[i]*5)+1)/11:alturas[i];el.style.clipPath=`inset(${50-50*a}% 0 round ${onda?0:9}px)`});else desenha(alturas,t,dt);
  if(!x.tocando||!x.carregando)esperando=t;$('play').classList.toggle('espera',t-esperando>350);
  $('now').textContent=relogio(x.tempo);$('total').textContent=relogio(x.duracao);$('bar').style.width=(x.duracao?Math.min(100,x.tempo/x.duracao*100):0)+'%';
  if($('lab').open){const r=Player.lab.resumo;$('lmsg').textContent=`${ESTACOES[cur].name}: ${r.desdeAd} de ${r.proxAd} músicas até o comercial. Carregados: ${r.decks.filter(Boolean).map(a=>a.split('/').pop()).join(' e ')||'nenhum'}.`}

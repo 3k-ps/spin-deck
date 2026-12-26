@@ -6,8 +6,12 @@
 <meta name="description" content="Rádio online de humor com sete estações, músicas de licença livre e comerciais fictícios.">
 <meta property="og:title" content="Spin Deck">
 <meta property="og:description" content="Rádio online de humor com sete estações, músicas de licença livre e comerciais fictícios.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2715%27 fill=%27%23111216%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27 fill=%27%23ef7a55%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%271.5%27 fill=%27%23fff%27/%3E%3C/svg%3E">
-<link href="https://fonts.googleapis.com/css2?family=Doto:wght@700;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,700;0,800;1,500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="icones/icone.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="icones/icone-48.png">
+<link rel="apple-touch-icon" href="icones/icone-180.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Spin Deck">
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@700;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#E5E6F3;--ink:#111216;--silver:#A8AEBA;--mute:#656B78;--card:#F9FAFC;--ease:cubic-bezier(.16,1,.3,1);--up:0 1px 2px #3a3d5c14,0 8px 20px -6px #3a3d5c24,0 28px 56px -24px #3a3d5c38,inset 0 1px 0 #fff,inset 0 0 0 1px #ffffffb0}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -49,7 +53,7 @@ main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;ali
 .head{display:flex;align-items:center;gap:14px}.head>div{min-width:0}#cname{font-size:18px;font-weight:800;letter-spacing:-.02em}#cmeta{font-size:12px;color:var(--mute)}
 #play{margin-left:auto;flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;box-shadow:0 8px 16px -6px #0008,inset 0 1px #fff4;transition:transform .2s var(--ease)}
 #play:hover{transform:scale(1.05)}#play:active{transform:scale(.93)}.playing #play{background:linear-gradient(#fff,#eceef5);color:var(--ink);box-shadow:var(--up)}
-.bars{display:flex;align-items:center;justify-content:space-between;height:52px;color:#4d5267}.bars i{width:4px;height:100%;border-radius:4px;background:currentColor;transform:scaleY(.08)}
+.bars{display:flex;align-items:center;justify-content:space-between;height:52px;color:#4d5267}.bars i{width:4px;height:100%;border-radius:4px;background:currentColor;clip-path:inset(46% 0 round 9px)}
 .vol{display:flex;align-items:center;gap:10px}
 #mute,#sleep{height:36px;min-width:36px;border-radius:99px;background:#eef0f6;font-weight:800;font-size:11px;flex:none;padding:0 8px}#mute.m,#sleep.m{background:var(--ink);color:#fff}
 #slider{flex:1;height:44px;position:relative;cursor:ew-resize;touch-action:none}
@@ -144,7 +148,7 @@ a{color:#3549a8;text-underline-offset:3px}#credits li a{display:inline-block;pad
 
 /* ---------- marca e No ar ---------- */
 header{justify-content:flex-start;gap:20px;position:relative;z-index:2}
-.marca{display:flex;align-items:center;gap:11px;font-weight:500;font-style:italic;font-size:23px;letter-spacing:-.035em;white-space:nowrap}.marca svg{width:34px;height:34px;flex:none}
+.marca{display:flex;align-items:center;gap:11px;font-weight:600;font-size:23px;letter-spacing:-.035em;white-space:nowrap}.marca svg{width:34px;height:34px;flex:none}
 .noar{position:relative;isolation:isolate}
 .noar b{display:flex;align-items:center;gap:8px;height:36px;padding:0 15px 0 13px;border-radius:99px;background:#fff;border:1.5px solid #f0523d66;font-size:13px;font-weight:700;white-space:nowrap}
 .noar i{width:8px;height:8px;border-radius:50%;background:#e8402b;animation:p 1.6s infinite}
@@ -178,7 +182,7 @@ header{justify-content:flex-start;gap:20px;position:relative;z-index:2}
 /* ---------- rodapé ---------- */
 footer{max-width:1180px;margin:auto;padding:28px 28px 36px;display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;align-items:center;font-size:14px;color:var(--mute)}footer .link{color:var(--ink);font-size:14px}
 @media(max-width:768px){.palco{margin:-16px -16px 0;border-radius:28px 28px 0 0;padding:14px 8% 24px}footer{padding:16px 20px 32px}header{gap:16px}.marca{font-size:21px}.marca svg{width:31px;height:31px}}
-.marca{position:relative;z-index:1}
+.marca{position:relative;z-index:1}#icone{width:46px;height:46px;overflow:visible;filter:drop-shadow(-1px -1px 2px #ffffffd9) drop-shadow(2px 4px 5px #7f8ac052)}@media(max-width:768px){#icone{width:42px;height:42px}}
 .palco{padding-inline:13.5%}
 @media(max-width:768px){.palco{padding-inline:12%}}
 @media(max-width:360px){#cname{white-space:normal;font-size:14px;line-height:1.2}}
@@ -186,7 +190,10 @@ html,body{overflow-x:clip}
 /* ---------- troca de disco ---------- */
 .platter{perspective:900px}#vira{position:absolute;inset:0;transform-style:flat;will-change:transform}
 .troca #arm,.troca.playing #arm{transform:rotate(-6deg);transition-duration:.42s}
-.tip{padding:6px 16px calc(24px + env(safe-area-inset-bottom,0px))}
+.tip{padding:4px 16px calc(24px + env(safe-area-inset-bottom,0px))}
+#tuner #wheel{margin:22px 0}#trilho{pointer-events:none;display:flow-root;position:relative;height:0;flex:none}#trilho>svg{position:absolute;left:0;top:0;width:100%;overflow:visible;pointer-events:none}#trilho g path{fill:none;stroke:#b9bfd3;stroke-width:1.500}
+#trilho span{position:absolute;left:0;top:0;width:32px;height:32px;color:#9299b0}#trilho span svg{width:18px;height:18px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:769px){#arc #wheel{margin:22px 0;height:clamp(410px,calc(100vh - 250px),580px)}}
 .go:disabled{pointer-events:none;cursor:inherit;background:none;box-shadow:none;color:var(--ink);opacity:1}.go:disabled:before{content:'';display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:50%;background:#e8402b}
 .go.volta{width:92px;padding:0 6px;margin-right:14px;line-height:1.15;font-size:13px;font-weight:700;background:var(--ink);color:#fff;box-shadow:0 6px 14px -6px #1112168c}
 @media(max-width:768px){.item.sel{gap:12px}.item.sel small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.3}}
@@ -200,6 +207,28 @@ html,body{overflow-x:clip}
 @property --e1{syntax:'<color>';inherits:true;initial-value:#111216}@property --e2{syntax:'<color>';inherits:true;initial-value:#4d5267}@property --e3{syntax:'<color>';inherits:true;initial-value:#7d8499}@property --e4{syntax:'<color>';inherits:true;initial-value:#a8aeba}
 #console{height:auto;gap:18px}#mute{padding:0;min-width:0}#mute svg{fill:none}#mute.m{background:var(--ink);color:#fff}
 .bars{height:88px;transition:--e1 .7s,--e2 .7s,--e3 .7s,--e4 .7s}.bars i{width:5px;background:linear-gradient(90deg,var(--e1),var(--e2),var(--e3),var(--e4)) calc(var(--i)*100%/35) 0/9000% 100%}
+/* a barra encolhe por recorte, e não por escala: assim a ponta fica redonda em qualquer altura */
+/* estilos da onda */
+#wave{position:relative}#wave svg{display:none;position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#wave[data-estilo="1"] i{-webkit-mask:radial-gradient(circle closest-side,#000 88%,#0000) 0 0/100% calc(100%/11);mask:radial-gradient(circle closest-side,#000 88%,#0000) 0 0/100% calc(100%/11)}
+#wave[data-estilo="2"] i,#wave[data-estilo="3"] i{display:none}#wave[data-estilo="2"] svg,#wave[data-estilo="3"] svg{display:block}
+#wave[data-estilo="2"] path{fill:url(#grau)}#wave[data-estilo="2"] path{opacity:.5}#wave[data-estilo="2"] path:nth-of-type(1){opacity:.72}#wave[data-estilo="2"] path:nth-of-type(n+4){display:none}
+#wave[data-estilo="3"] path{fill:none;stroke:url(#grau);stroke-width:2;vector-effect:non-scaling-stroke;stroke-linecap:round}#wave[data-estilo="3"] path:nth-of-type(2){opacity:.75}#wave[data-estilo="3"] path:nth-of-type(3){opacity:.55}#wave[data-estilo="3"] path:nth-of-type(4){opacity:.4}#wave[data-estilo="3"] path:nth-of-type(5){opacity:.28}
+#estilo,#mute{margin:0;flex:none;width:44px;height:44px;border-radius:50%;background:#eef0f6;transition:transform .2s var(--ease)}#estilo{margin-left:auto}#estilo:active{transform:scale(.93)}
+#estilo svg{width:19px;height:19px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+@media(max-width:480px){#console .head{gap:8px}#console .head>div{flex:1}#cname{font-size:15px;line-height:1.15}#cmeta{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}#estilo,#mute{width:40px;height:40px}#play{width:48px;height:48px}}
+@media(max-width:375px){#cname{font-size:14px}#cmeta{-webkit-line-clamp:1}}
+@media(max-width:345px){#console .head{gap:6px}#cdisc{width:40px;height:40px}#cname{font-size:12.500px}#cmeta{display:none}#estilo,#mute{width:36px;height:36px}#play{width:44px;height:44px}}
+/* pulso na cor da rádio atrás do avatar, só com o som tocando */
+#cdisc{position:relative;isolation:isolate;overflow:visible;box-shadow:none}#cdisc svg{border-radius:50%;box-shadow:0 0 0 3px #fff,0 8px 18px -6px #23264a80}
+#cdisc:before,#cdisc:after{content:"";position:absolute;inset:0;z-index:-1;border-radius:50%;background:var(--cor);opacity:0}
+.playing #cdisc:before,.playing #cdisc:after{animation:pulso 2.6s cubic-bezier(.2,.6,.35,1) infinite}.playing #cdisc:after{animation-delay:1.3s}
+@keyframes pulso{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.75);opacity:0}}
+/* player solto sobre o fundo da página, com uma luz na cor da rádio que cresce com o grave */
+#console{position:relative;isolation:isolate;background:none;box-shadow:none;border-radius:0;padding:14px 10px 10px}
+#luz{position:absolute;z-index:-2;inset:-34px -40px -20px;pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--cor) 78%,#fff),#0000);opacity:0;will-change:opacity,transform}
+#estilo,#mute{background:#ffffffb8;box-shadow:0 2px 8px #3a3d5c14}#mute.m{background:var(--ink)}
+@media(max-width:480px){#console{padding:18px 6px 10px}#luz{inset:-20px -16px -10px}}
 .semvol .vol{display:none}@media(min-width:769px){.bars{height:80px}.bars i{width:6px}}
 @media(max-width:500px){#breve{inset:66px 0 14px;gap:7px}#breve b{font-size:17px}#breve p{font-size:14px;line-height:1.4}}@media(max-width:360px){#breve{gap:5px;padding:0 9%}#breve b{font-size:15px}#breve p{font-size:12.500px}#breve .pill{height:44px;margin-top:2px}}
 
@@ -229,7 +258,7 @@ html,body{overflow-x:clip}
 </head>
 <body>
 <header>
- <div class="marca"><svg viewBox="0 0 356.04 356.04" aria-hidden="true"><path fill="currentColor" d="M178.02,0C79.86,0,0,79.86,0,178.02s79.86,178.02,178.02,178.02,178.02-79.86,178.02-178.02S276.18,0,178.02,0ZM278.02,98.98c-3.08-3.89-6.4-7.62-9.87-11.09-49.7-49.7-130.56-49.7-180.25,0-25.36,25.36-38.91,60.46-37.18,96.3.52,10.81,2.41,21.51,5.62,31.8l.33,1.05h24.43l-.77-2.03c-3.88-10.24-6.11-20.98-6.64-31.94-1.42-29.38,9.69-58.15,30.47-78.93,19.7-19.7,45.93-30.55,73.86-30.55,25.25,0,49.35,8.98,68.29,25.37h-86.91c-24.96,0-45.27,20.31-45.27,45.27s20.31,45.27,45.27,45.27h39.36c12.28,0,22.27,9.99,22.27,22.27s-9.99,22.27-22.27,22.27H33.48c-6.95-17.87-10.48-36.72-10.48-56.04C23,92.54,92.54,23,178.02,23c54.54,0,105.38,29.05,133.31,75.98h-33.32ZM78.02,257.05c3.08,3.89,6.39,7.62,9.87,11.09,24.08,24.07,56.08,37.33,90.13,37.33s66.05-13.26,90.13-37.33c33.55-33.55,45.63-82.64,31.51-128.11l-.33-1.06h-24.4l.77,2.03c14.48,38.4,5.13,81.92-23.82,110.87-39.06,39.07-100.78,41.05-142.16,5.17h89.04c24.96,0,45.27-20.31,45.27-45.27s-20.31-45.27-45.27-45.27h-39.36c-12.28,0-22.27-9.99-22.27-22.27s9.99-22.27,22.27-22.27h163.16c6.95,17.87,10.48,36.72,10.48,56.04,0,85.48-69.54,155.02-155.02,155.02-54.54,0-105.38-29.05-133.31-75.98h33.32Z"/></svg><span>Spin Deck</span></div>
+ <div class="marca"><svg id="icone" viewBox="141 141 742 742" aria-hidden="true"><defs><linearGradient id="iT" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#f3f4fa"/></linearGradient><linearGradient id="iA" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#bfc5da"/><stop offset=".5" stop-color="#e6e8f2"/><stop offset="1" stop-color="#fff"/></linearGradient><linearGradient id="iM" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4f5f8"/><stop offset=".4" stop-color="#c3c7d1"/><stop offset=".6" stop-color="#eceef2"/><stop offset="1" stop-color="#b3b8c4"/></linearGradient></defs><path fill="url(#iT)" d="M346.5 141.5H677.5C809 141.5 882.5 215 882.5 346.5V677.5C882.5 809 809 882.5 677.5 882.5H346.5C215 882.5 141.5 809 141.5 677.5V346.5C141.5 215 215 141.5 346.5 141.5Z"/><g transform="translate(512 512)" fill="none"><circle r="333" fill="url(#iA)"/><circle r="324" fill="#101114"/><g stroke="#1c1d22" stroke-width="1.5"><circle r="150"/><circle r="164"/><circle r="178"/><circle r="192"/><circle r="206"/><circle r="220"/><circle r="234"/><circle r="248"/><circle r="262"/><circle r="276"/><circle r="290"/><circle r="304"/><circle r="318"/></g><g stroke="#fff" stroke-width="40" stroke-linecap="round"><path d="M-50-188.5A195 195 0 0 1 195 0M-115-80A140 140 0 0 1 140 0"/><path transform="rotate(180)" d="M-50-188.5A195 195 0 0 1 195 0M-115-80A140 140 0 0 1 140 0"/></g><circle r="95" fill="#fff"/><circle r="55" fill="#101114"/><circle r="52.5" fill="url(#iM)"/><circle r="13" fill="#101114"/><circle cy="-264" r="12" fill="#e98325"/></g></svg><span>Spin Deck</span></div>
  <span class="noar"><b><i></i>No ar</b></span>
 </header>
 <main>
@@ -237,7 +266,7 @@ html,body{overflow-x:clip}
  <div id="topo"><h1>Gire o spin. <span>Fique no ar.</span></h1><button id="change" aria-haspopup="dialog">Trocar estação</button></div>
  <div id="arc">
   <div id="console">
-   <div class="head"><span class="avatar" id="cdisc"></span><div><div id="cname"></div><div id="cmeta"></div></div><button id="mute" aria-label="Mudo (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l6 5V4L7 9z"/><path id="waves" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16.500 8.500a5 5 0 0 1 0 7M19 5.500a9 9 0 0 1 0 13"/></svg></button><button id="play"></button></div>
+   <i id="luz" aria-hidden="true"></i><div class="head"><span class="avatar" id="cdisc"></span><div><div id="cname"></div><div id="cmeta"></div></div><button id="estilo"></button><button id="mute" aria-label="Mudo (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l6 5V4L7 9z"/><path id="waves" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16.500 8.500a5 5 0 0 1 0 7M19 5.500a9 9 0 0 1 0 13"/></svg></button><button id="play"></button></div>
    <div class="bars" id="wave" aria-hidden="true"></div>
    <div class="vol"><div id="slider" role="slider" tabindex="0" aria-label="Volume" aria-valuemin="0" aria-valuemax="100"><div class="trk"><i id="fill"></i></div><div id="thumb"></div></div><span class="dot" id="vnum"></span></div>
   </div>

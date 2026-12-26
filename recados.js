@@ -2,6 +2,21 @@
 /* Recados e chat de cada rádio. Tudo inventado: pessoas, perfis e conversas são fictícios.
    Em `chat`: papo (conversa solta), som (música nova, usa {m} e {a}), ad (comercial), dona (a locução), volta (resposta ao ouvinte). */
 const COMUNIDADE={
+ naftalina:{
+  recados:[
+   ['@polaina.de.festa','Só usa em velório','Tirei a vitrola do sótão para acompanhar. Desceram também dois morcegos.'],
+   ['@dote.parcelado','Casou em 24 vezes','Meu avô cantava essa para a minha avó. Descobri hoje que era para a vizinha.'],
+   ['@pince.nez.torto','Lê o rótulo de tudo','Limpei o disco com álcool, como mandaram. Agora o disco é liso e muito higiênico.'],
+   ['@viuva.de.plantao','Terceiro véu, mesmo endereço','O Comendador me desejou boa noite. Achei íntimo e aceitei.'],
+   ['@album.de.selos','Tem três namoradas, todas de papel','Ouvi de fraque na sala. O entregador de pizza fez uma reverência.'],
+   ['@cadeira.de.balanco','Range no contratempo','Balancei tanto nessa modinha que atravessei a sala. Escrevo da cozinha.'],
+   ['@bengala.social','Não precisa, mas aponta','No meu tempo a música era melhor. Eu tenho vinte e três anos.']],
+  chat:{
+   papo:['boa tarde a todos os presentes e aos falecidos','esse chiado é chuva ou é o disco?','tirei o pó do rádio e o rádio espirrou','minha avó disse que conheceu o cantor. meu avô saiu da sala','coloquei um suspensório só para ouvir','alguém mais sente cheiro de armário?','no meu tempo ligação caía e a gente agradecia','achei uma carta de amor na gaveta. o destinatário era o padeiro','o retrato da parede piscou. o de óculos, sem ser o outro','estou de luto, mas batucando na mesa','fui buscar o café e voltei com um bigode','herdei a casa, a dívida e a senhora do segundo andar','a traça comeu a letra da música e o meu casaco','quem deixou a porteira aberta? entrou um poeta','minha tia desmaiou de emoção. ou de espartilho'],
+   som:['“{m}” saiu do baú e trouxe o baú junto','{a} cantava sem microfone e sem boleto','com “{m}” até o relógio parado da sala andou','“{m}” é do tempo em que sofrer tinha rima','{a} gravou isso e a minha bisavó nunca mais foi a mesma'],
+   ad:['{a}? meu bisavô ainda está pagando','esse anúncio cheira a promessa e cânfora','já comprei {a}. a garantia venceu com o Império'],
+   dona:['Boa noite, senhoras, senhores e espíritos sem compromisso.','Peço que não assoprem o disco. Eu estou logo atrás dele.','Encontraram uma dentadura no salão. Está mordendo.','Retomamos a programação assim que alguém girar a manivela.'],
+   volta:['{v} fala como quem usa cartola','vossa mercê tem razão, {v}','{v}, essa eu vou anotar com pena e tinteiro','{v} chegou de bonde ou a pé?','que ousadia, {v}. minha tia tapou os ouvidos','{v} seria um partidão em 1912']}},
  boleto:{
   recados:[
    ['@dorme.no.beat','Acordou no refrão de outra música','Achei que era uma faixa de quarenta minutos. Era a geladeira.'],

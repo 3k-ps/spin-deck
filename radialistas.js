@@ -3,6 +3,15 @@
 const olho=(x,y=57)=>`<circle cx="${x}" cy="${y}" r="2.4" fill="#17181c"/>`;
 const pescoco=(c,s)=>`<path fill="${c}" d="M51 68h18v18a9 9 0 0 1-18 0z"/><path fill="${s}" d="M51 74c5 5 13 5 18 0v4c-5 5-13 5-18 0z"/>`;
 const RADIALISTA={
+ /* Comendador Astolfo: palheta, bigodão branco, colarinho alto e retrato em sépia */
+ naftalina:`<path fill="#e8d9b8" d="M0 0h120v120H0z"/><ellipse cx="60" cy="58" rx="45" ry="50" fill="#d3bb8c"/><ellipse cx="60" cy="58" rx="45" ry="50" fill="none" stroke="#a8864f" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round"/>
+  <path fill="#4a2d1c" d="M15 120c1-23 18-32 45-32s44 9 45 32z"/><path fill="#6b4329" d="M45 87l-9 5 14 28h6zM75 87l9 5-14 28h-6z"/><path fill="#fffaf0" d="M46 86h28l-10 34h-8z"/>
+  ${pescoco('#dfb08c','#c4926b')}<path fill="#fffaf0" d="M46 78c6 6 22 6 28 0l2 12-11 5-5-4-5 4-11-5z"/>
+  <path fill="#ecc3a0" d="M40 46h40v14c0 14-10 22-20 22s-20-8-20-22z"/><circle cx="39" cy="58" r="4.5" fill="#dfb08c"/><circle cx="81" cy="58" r="4.5" fill="#dfb08c"/><path fill="#f3efe6" d="M38 44h6c1 7 0 12-3 17-3-4-4-10-3-17zM82 44h-6c-1 7 0 12 3 17 3-4 4-10 3-17z"/>
+  <ellipse cx="60" cy="41" rx="35" ry="6.5" fill="#d9b566"/><path fill="#edd08a" d="M39 40c-1-9-1-14 1-20 10-5 30-5 40 0 2 6 2 11 1 20-10 4-32 4-42 0z"/><path fill="#a8462f" d="M38.5 32c12 4 31 4 43 0l-.3 8c-12 4-30 4-42 0z"/><path stroke="#d9b566" stroke-width="1.2" fill="none" d="M41 24c12 3 26 3 38 0"/>
+  <path d="M45 52c3-3 7-3 10-1M65 51c3-2 7-2 10 1" stroke="#f3efe6" stroke-width="3.4" fill="none" stroke-linecap="round"/>${olho(50,58)}${olho(70,58)}<path d="M44 63c2 2 6 2 8 1M68 64c2 1 6 1 8-1" stroke="#c4926b" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+  <path d="M60 57v7h-3" stroke="#c4926b" stroke-width="1.8" fill="none" stroke-linecap="round"/><path fill="#f7f3ea" d="M60 67c-5-3-13-1-17 3-4 3-9 2-10-3-3 8 3 13 11 11 7-1 12-3 16-7 4 4 9 6 16 7 8 2 14-3 11-11-1 5-6 6-10 3-4-4-12-6-17-3z"/><path d="M55 77c3 2 7 2 10 0" stroke="#8f4a36" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <path fill="#a8462f" d="M60 95l-9-5v10zM60 95l9-5v10z"/><circle cx="60" cy="95" r="2.5" fill="#7d2f20"/>`,
  /* Dona Lurdes: coque grisalho, óculos com cordinha e brinco de pérola */
  boleto:`<path fill="#d8cdb6" d="M0 0h120v120H0z"/><circle cx="60" cy="58" r="44" fill="#e9dfca"/>
   <circle cx="60" cy="20" r="13" fill="#b9bac2"/><path d="M52 15c5-3 11-3 16 1M50 21c6-3 14-3 20 1" stroke="#9596a1" stroke-width="1.6" fill="none"/>

@@ -1,5 +1,5 @@
 'use strict';
-/* As 7 rádios no ar. As faixas ficam em faixas.js, na mesma ordem de id. */
+/* As 8 rádios no ar. As faixas ficam em faixas.js, na mesma ordem de id. */
 const ESTACOES=[
  {id:'boleto',cor:'#c98a2e',name:'BOLETO BEATS',f:'92.1',genre:'Lo-fi e chillhop',slogan:'Batida mansa, fatura brava.',
   desc:'Lo-fi empoeirado para estudar, trabalhar ou encarar o boleto sem abrir.',mood:'Sono competitivo',
@@ -91,5 +91,18 @@ const ESTACOES=[
    ["@bossa.no.elevador", "Mora no térreo", "Botei para um jantar romântico. Ela foi embora no refrão. Não tinha refrão."],
    ["@mesa.para.um", "Reserva feita com antecedência", "Jantei sozinho com esta rádio. Rachamos a conta e ela não pagou."]],
   comerciais:[['comerciais/couvert-pretexto.mp3','Restaurante Pretexto'],['comerciais/couvert-rancor.mp3','Vinho Rancor'],['comerciais/couvert-heranca.mp3','Cruzeiro Herança']],espectro:['#123f3c','#2b7a6b','#d98a5b','#f0dcb8'],pal:['#123f3c','#f0dcb8','#d9704a'],
-  motif:'<circle cx="50" cy="45" r="31" fill="B"/><circle cx="50" cy="45" r="25" fill="none" stroke="A" stroke-width="1"/><circle cx="50" cy="45" r="20.500" fill="none" stroke="A" stroke-width="1"/><circle cx="50" cy="45" r="12" fill="C"/><circle cx="50" cy="45" r="3" fill="A"/><path fill="C" d="M7 14h2.500v18H11V14h2.500v18H15V14h2.500v22a5 5 0 0 1-3 4.600V78h-4.500V40.600A5 5 0 0 1 7 36z"/><path fill="C" d="M86 78V52h-4V26c0-8 4-12 9-13v65z"/>'}
+  motif:'<circle cx="50" cy="45" r="31" fill="B"/><circle cx="50" cy="45" r="25" fill="none" stroke="A" stroke-width="1"/><circle cx="50" cy="45" r="20.500" fill="none" stroke="A" stroke-width="1"/><circle cx="50" cy="45" r="12" fill="C"/><circle cx="50" cy="45" r="3" fill="A"/><path fill="C" d="M7 14h2.500v18H11V14h2.500v18H15V14h2.500v22a5 5 0 0 1-3 4.600V78h-4.500V40.600A5 5 0 0 1 7 36z"/><path fill="C" d="M86 78V52h-4V26c0-8 4-12 9-13v65z"/>'},
+ {id:'naftalina',cor:'#a8562f',name:'RÁDIO NAFTALINA',f:'78.0',genre:'Modinha, lundu e choro',slogan:'O chiado é original. A dívida também.',
+  desc:'Gravações brasileiras do começo do século passado, tiradas do armário com cuidado e um lenço no nariz.',mood:'Saudade do que ninguém viveu',
+  host:"Comendador Astolfo",bio:"Locutor desde o rádio de galena. Faleceu em 1938, mas ninguém teve coragem de avisar.",
+  grid:['05h Missa das Almas Penadas','11h Almoço na Casa da Sogra','16h Sarau sem Dentadura','21h Serenata para a Viúva'],
+  ficha:{"estilos": ["Modinha", "Lundu", "Choro de gramofone"], "hora": "Domingo à tarde, com o café coado e a família em silêncio por causa do inventário.", "publico": "1.902 vivos e um número crescente dos outros.", "sede": "Sótão de um casarão tombado. Tombou mesmo, em 1994.", "bula": "Não sacudir perto de asmáticos. Pode causar bigode e vontade de escrever carta."},
+  recados:[
+   ["@bisneta.do.barao", "Herdou só o sobrenome", "Reconheci a voz do meu bisavô. Era o chiado."],
+   ["@cristaleira.trancada", "Ninguém toca, ninguém usa", "Minha avó chorou com a primeira música. Na segunda, mudou o testamento."],
+   ["@espartilho.folgado", "Desmaia por esporte", "Dancei com tanto recato que o meu marido só soube pelo jornal."],
+   ["@bonde.das.onze", "Perdeu o último em 1954", "Coloquei para ninar o neto. Ele acordou pedindo rapé."],
+   ["@retrato.oval", "Segue você com os olhos", "Liguei a rádio e o quadro da sala sorriu. Vendi o quadro. Ele voltou."]],
+  comerciais:[['comerciais/naftalina-xarope.mp3','Xarope Levanta Defunto'],['comerciais/naftalina-neta.mp3','Casa de Penhores Boa Neta'],['comerciais/naftalina-bolinhas.mp3','Naftalina Eterna']],espectro:['#3b2416','#8f2d23','#c07a35','#e6cf9c'],pal:['#e8d9b8','#4a2d1c','#a8462f'],
+  motif:'<path fill="C" d="M44 50C46 34 38 22 22 12c18-8 46-6 58 6 8 10 2 22-10 24-10 2-14 4-16 12z"/><path fill="none" stroke="A" stroke-width="1.6" d="M50 42C48 28 40 18 28 12M54 40C56 28 54 16 48 8M60 40c8-8 12-18 12-28"/><path fill="none" stroke="B" stroke-width="4" stroke-linecap="round" d="M49 50c0 8-4 8-10 9"/><path fill="B" d="M26 62h48v5H26zM22 67h56v14H22z"/><circle cx="40" cy="60" r="3" fill="B"/><path fill="C" d="M30 71h40v6H30z"/><path fill="none" stroke="B" stroke-width="2.5" stroke-linecap="round" d="M78 73h7v-7"/>'}
 ];

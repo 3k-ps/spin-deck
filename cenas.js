@@ -1,6 +1,11 @@
 'use strict';
 /* ---------- logos das rádios (avatar) e cenários do card da vitrola ---------- */
 const LOGO={
+ /* gramofone com uma traça pousada na corneta */
+ naftalina:`<path fill="#ecdcb9" d="M0 0h100v100H0z"/><circle cx="50" cy="50" r="38" fill="#f7eed8"/>
+  <path fill="#a8462f" d="M43 57C46 40 37 29 22 22c14-13 45-14 58-1 9 10 4 23-9 26-11 2-16 4-18 12z"/><path fill="#7d2f20" d="M22 22c14-13 45-14 58-1 3 3 4 6 4 9-14-10-42-14-62-8z"/><path fill="none" stroke="#e9b27c" stroke-width="1.5" d="M48 50c0-12-6-21-15-28M53 48c3-10 2-20-2-29M59 47c7-7 11-15 12-25"/>
+  <path fill="none" stroke="#c99a45" stroke-width="4.5" stroke-linecap="round" d="M48 57c1 7-4 8-11 9"/><path fill="#4a2d1c" d="M26 71h48l5 5v13H21V76z"/><path fill="#6b4329" d="M27 79h46v6H27z"/><ellipse cx="46" cy="70" rx="19" ry="3.5" fill="#17181c"/><circle cx="37" cy="67" r="2.5" fill="#c99a45"/><path fill="none" stroke="#c99a45" stroke-width="2.5" stroke-linecap="round" d="M79 80h7v-8"/>
+  <g transform="translate(70 34) rotate(-18)" fill="#f7eed8"><path d="M0 0c-3-7-12-8-13-2-1 5 6 8 13 5zM0 0c3-7 12-8 13-2 1 5-6 8-13 5z"/><path fill="#4a2d1c" d="M-1.3-3h2.600v10h-2.600z"/><path fill="none" stroke="#4a2d1c" stroke-width="1" d="M-.5-3l-3-5M.5-3l3-5"/></g>`,
  /* caneca com código de barras */
  boleto:`<path fill="#e9dfca" d="M0 0h100v100H0z"/><circle cx="50" cy="52" r="37" fill="#f4eddd"/>
   <path fill="none" stroke="#c98a2e" stroke-width="4" stroke-linecap="round" d="M39 31c-5-5 5-8 0-13M50 31c-5-5 5-8 0-13M61 31c-5-5 5-8 0-13"/>
@@ -34,6 +39,14 @@ const logo=e=>`<svg viewBox="0 0 100 100" aria-hidden="true">${LOGO[e.id].replac
 
 const rep_=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
 const CENA={
+ /* sala antiga: papel de parede, retratos ovais, relógio de pêndulo e uma traça de visita */
+ naftalina:`<path fill="#f5ecd9" d="M0 0h600v430H0z"/><g fill="#efe2c8">${rep_(10,i=>`<path d="M${i*64-10} 0h30v300h-30z"/>`)}</g><g fill="#e6d2ae">${rep_(10,i=>`<path d="M${i*64+5} 60l5 8-5 8-5-8zM${i*64+5} 150l5 8-5 8-5-8zM${i*64+5} 240l5 8-5 8-5-8z"/>`)}</g>
+  <path fill="#e2cfae" d="M0 292h600v62H0z"/><path fill="#d5be98" d="M0 288h600v7H0zM0 348h600v7H0z"/><g fill="none" stroke="#d5be98" stroke-width="2">${rep_(6,i=>`<path d="M${i*104+12} 304h80v34h-80z"/>`)}</g><path fill="#dcc6a6" d="M0 355h600v75H0z"/><path fill="#d2b991" d="M0 372h600v2H0zM0 396h600v2H0z"/>
+  <g><path fill="#c9a679" d="M54 66h74v246H54zM46 306h90v44H46zM50 58h82v12H50zM66 40h50l10 18H56z"/><circle cx="91" cy="112" r="28" fill="#fffaf0"/><circle cx="91" cy="112" r="28" fill="none" stroke="#a98456" stroke-width="4"/><path stroke="#6b4a30" stroke-width="3" stroke-linecap="round" fill="none" d="M91 112V94M91 112l12 7"/><path fill="#f3e6cd" d="M66 154h50v140H66z"/><g class="balanca" style="transform-origin:91px 154px"><path stroke="#b98d4a" stroke-width="3" d="M91 154v92"/><circle cx="91" cy="254" r="14" fill="#e0b45f"/><circle cx="87" cy="250" r="5" fill="#f3d695"/></g></g>
+  <g transform="translate(196 118)"><ellipse rx="33" ry="42" fill="#b9905c"/><ellipse rx="26" ry="35" fill="#efe0c4"/><path fill="#a58869" d="M-22 26c2-14 10-19 22-19s20 5 22 19c-5 6-13 9-22 9s-17-3-22-9z"/><circle cy="-7" r="11" fill="#dcbf9d"/><path fill="#8a6c50" d="M-13-8c-2-18 28-18 26 0-6-7-20-7-26 0zM-8 0c4-3 6-2 8 0 2-2 4-3 8 0-3 4-6 3-8 1-2 2-5 3-8-1z"/></g>
+  <g transform="translate(476 104)"><ellipse rx="37" ry="46" fill="#b9905c"/><ellipse rx="29" ry="38" fill="#efe0c4"/><path fill="#c08f7c" d="M-25 28c2-15 12-21 25-21s23 6 25 21c-6 6-14 10-25 10s-19-4-25-10z"/><circle cy="-8" r="12" fill="#e4c8a8"/><circle cy="-26" r="7" fill="#9b7d60"/><path fill="#9b7d60" d="M-14-8c-1-19 29-19 28 0-7-8-21-8-28 0z"/><circle cy="12" r="2.5" fill="#fffaf0"/></g>
+  <g><path fill="#fffaf0" d="M536 262c24-14 54-14 72 0l-6 26h-60z"/><path fill="#b9905c" d="M540 286h70v8h-70zM548 294h8v66h-8z"/><path fill="#ead7b4" d="M548 200c0-18 40-18 44 0l10 40h-64z"/><path class="respira" fill="#fdf0c4" opacity=".7" d="M520 240h98l22 50H500z"/><path fill="#b98d4a" d="M566 240h6v26h-6z"/></g>
+  <g class="nuvem"><g transform="translate(330 78) rotate(-12)" fill="#c9ac80"><path d="M0 0c-4-10-17-11-18-3-1 7 9 11 18 7zM0 0c4-10 17-11 18-3 1 7-9 11-18 7z"/><path fill="#8a6c50" d="M-1.5-4h3v14h-3z"/></g></g><g class="pisca" fill="#d8bf95"><circle cx="290" cy="150" r="2.5"/><circle cx="392" cy="190" r="2"/><circle cx="256" cy="224" r="2"/><circle cx="420" cy="60" r="2"/></g>`,
  /* quarto à noite, chuva na janela, gato no parapeito */
  boleto:`<path fill="#f1ece2" d="M0 0h600v430H0z"/><path fill="#e9e2d5" d="M0 352h600v78H0z"/><path fill="#f8f5ee" d="M0 348h600v6H0z"/>
   <g transform="translate(-4 14)"><rect x="34" y="50" width="214" height="152" rx="16" fill="#fbf9f4"/><clipPath id="vidro"><rect x="44" y="60" width="194" height="134" rx="9"/></clipPath>

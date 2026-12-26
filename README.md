@@ -12,7 +12,7 @@ O site é formado só por arquivos estáticos: abra `index.html` por um servidor
 
 ## Músicas
 
-### Boleto Beats (61)
+### Boleto Beats (66)
 
 | Música | Artista | Licença |
 | --- | --- | --- |
@@ -77,8 +77,13 @@ O site é formado só por arquivos estáticos: abra `index.html` por um servidor
 | [React](https://freemusicarchive.org/music/Evan_Schaeffer/Big_Splash/Evan_Schaeffer_-_06_-_React/) | Evan Schaeffer | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [Vision](https://freemusicarchive.org/music/Ketsa/cc-by-free-to-use-for-anything/vision-2/) | Ketsa | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [Trench Work](https://freemusicarchive.org/music/Ketsa/cc-by-free-to-use-for-anything/trench-work/) | Ketsa | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Alita](https://archive.org/details/Jovemidimedelete) | Jovem Idiota | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Help](https://archive.org/details/Jovemidimedelete) | Jovem Idiota | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Deslocado](https://archive.org/details/Jovemidimedelete) | Jovem Idiota | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Lain](https://archive.org/details/Jovemidimedelete) | Jovem Idiota | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [RPG](https://archive.org/details/Jovemidimedelete) | Jovem Idiota | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
-### Gratiluz FM (53)
+### Gratiluz FM (67)
 
 | Música | Artista | Licença |
 | --- | --- | --- |
@@ -135,8 +140,22 @@ O site é formado só por arquivos estáticos: abra `index.html` por um servidor
 | [Thermal Girl](https://freemusicarchive.org/music/Simon_Waldram/Beware_Vision_Vol_1_Simon_Waldram_310813/Thermal_Girl/) | Simon Waldram | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [Revolution Summer](https://freemusicarchive.org/music/Simon_Waldram/Beware_Vision_Vol_1_Simon_Waldram_310813/Revolution_Summer/) | Simon Waldram | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [Versailles](https://freemusicarchive.org/music/Pierce_Murphy/Nighthawks_EP/Versailles/) | Pierce Murphy | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Noite Fria](https://archive.org/details/jamendo-162569) | Marcello Correa e Castro | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [Recomeçar](https://archive.org/details/jamendo-115903) | Geovani Vilela | [CC BY 2.5 BR](https://creativecommons.org/licenses/by/2.5/br/) |
+| [Um Lugar Especial](https://archive.org/details/jamendo-115903) | Geovani Vilela | [CC BY 2.5 BR](https://creativecommons.org/licenses/by/2.5/br/) |
+| [Sou Mais Eu do que Você](https://archive.org/details/jamendo-115903) | Geovani Vilela | [CC BY 2.5 BR](https://creativecommons.org/licenses/by/2.5/br/) |
+| [Mais Uma Vez](https://archive.org/details/jamendo-317382) | Entre Ilhas | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [O Tempo É da Estrada](https://archive.org/details/jamendo-144517) | Marcello Correa e Castro | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [As Línguas (Só Prá Aliviar)](https://archive.org/details/jamendo-144517) | Marcello Correa e Castro | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [Seu Blues](https://archive.org/details/jamendo-144517) | Marcello Correa e Castro | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [Numa Avenida](https://archive.org/details/jamendo-144517) | Marcello Correa e Castro | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [Que Nem Tambor](https://archive.org/details/jamendo-144517) | Marcello Correa e Castro | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [Todo Amor É Bom](https://archive.org/details/jamendo-144517) | Marcello Correa e Castro | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [Como Vai?](https://archive.org/details/jamendo-153622) | Marcello Correa e Castro | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [Meu Canto, Meu Chão](https://archive.org/details/jamendo-153622) | Marcello Correa e Castro | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [Som das Vozes](https://archive.org/details/jamendo-153622) | Marcello Correa e Castro | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 
-### Rádio Tétano (67)
+### Rádio Tétano (81)
 
 | Música | Artista | Licença |
 | --- | --- | --- |
@@ -207,8 +226,22 @@ O site é formado só por arquivos estáticos: abra `index.html` por um servidor
 | [Meio Perdido](https://freemusicarchive.org/music/Madame_Rrose_Selavy/Festinha/08_Meio_Perdido/) | Madame Rrose Sélavy | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [Não Desperto Mais Meus Monstros](https://freemusicarchive.org/music/Madame_Rrose_Selavy/Festinha/09_No_Desperto_Mais_Meus_Monstros/) | Madame Rrose Sélavy | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [Quis Ser Você](https://freemusicarchive.org/music/Madame_Rrose_Selavy/Festinha/10_Quis_Ser_Voc/) | Madame Rrose Sélavy | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Telefone](https://archive.org/details/arrepsiarelease) | Arrepsia | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Quem Apagou as Luzes](https://archive.org/details/arrepsiarelease) | Arrepsia | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Ninguém É Santo](https://archive.org/details/arrepsiarelease) | Arrepsia | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Gaivotas](https://archive.org/details/arrepsiarelease) | Arrepsia | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Vendavais](https://archive.org/details/arrepsiarelease) | Arrepsia | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Memento](https://archive.org/details/arrepsiarelease) | Arrepsia | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Maldito](https://archive.org/details/arrepsiarelease) | Arrepsia | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Sinuca](https://archive.org/details/arrepsiarelease) | Arrepsia | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Eu Tive Medo de Você](https://archive.org/details/eu-tive-medo-de-voce-343) | Gean Bittencourt | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Samambaia](https://archive.org/details/02-gean-samambaia) | Gean Bittencourt e Rariton Albano | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Viver Intensamente Cada Prazer](https://archive.org/details/jamendo-115903) | Geovani Vilela | [CC BY 2.5 BR](https://creativecommons.org/licenses/by/2.5/br/) |
+| [Eu Quero Assim](https://archive.org/details/jamendo-309792) | Entre Ilhas | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [De Repente Passar](https://archive.org/details/jamendo-144517) | Marcello Correa e Castro | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [Meu Medo](https://archive.org/details/jamendo-153622) | Marcello Correa e Castro | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 
-### Marginal FM (51)
+### Marginal FM (55)
 
 | Música | Artista | Licença |
 | --- | --- | --- |
@@ -263,8 +296,12 @@ O site é formado só por arquivos estáticos: abra `index.html` por um servidor
 | [Roller Star](https://freemusicarchive.org/music/Monroeville_Music_Center/Choose_Your_Own_Adventure/Roller_Star/) | Monroeville Music Center | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | [The Race Forever](https://freemusicarchive.org/music/Monroeville_Music_Center/Choose_Your_Own_Adventure/The_Race_Forever/) | Monroeville Music Center | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | [Motocross Mania](https://freemusicarchive.org/music/Monroeville_Music_Center/Choose_Your_Own_Adventure/Motocross_Mania/) | Monroeville Music Center | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [Essa Noite](https://archive.org/details/jamendo-312500) | Entre Ilhas | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [Discos](https://archive.org/details/Jovemidimedelete) | Jovem Idiota | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Acho Que Existo](https://archive.org/details/Jovemidimedelete) | Jovem Idiota | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Need](https://archive.org/details/Jovemidimedelete) | Jovem Idiota | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
-### Corre FM (50)
+### Corre FM (59)
 
 | Música | Artista | Licença |
 | --- | --- | --- |
@@ -318,8 +355,17 @@ O site é formado só por arquivos estáticos: abra `index.html` por um servidor
 | [Inkabikazi (ft. DJ Citie)](https://freemusicarchive.org/music/stella-jacobs/single/stella-jacobs-inkabikazi-ft-dj-citiemp3/) | Stella Jacobs | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [2.12.05 elevator](https://freemusicarchive.org/music/BOPD/2005_Stayin_Alive_InstruMentals/21205_elevator/) | BOPD | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | [The Depths](https://freemusicarchive.org/music/the-top-one-percent/shootouts-slow-dances/13-the-depthsmp3/) | The Top One Percent | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [O Que Que Você Conta](https://archive.org/details/jamendo-121619) | De Leve | [CC BY 2.5 BR](https://creativecommons.org/licenses/by/2.5/br/) |
+| [Pra Ser Filiz](https://archive.org/details/jamendo-121619) | De Leve | [CC BY 2.5 BR](https://creativecommons.org/licenses/by/2.5/br/) |
+| [Quero-te Bem](https://archive.org/details/jamendo-121619) | De Leve | [CC BY 2.5 BR](https://creativecommons.org/licenses/by/2.5/br/) |
+| [Quem Disse Que Caramujo Não Tem Coração](https://archive.org/details/jamendo-121619) | De Leve | [CC BY 2.5 BR](https://creativecommons.org/licenses/by/2.5/br/) |
+| [Não Sei Ora](https://archive.org/details/jamendo-340226) | I.Q.G.M | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [Para Sempre Vou Te Amar](https://archive.org/details/jamendo-347046) | I.Q.G.M com Mano Alexandre | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [Facas](https://archive.org/details/Jovemidimedelete) | Jovem Idiota | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Eu Só Queria Poder Ir Embora](https://archive.org/details/Jovemidimedelete) | Jovem Idiota | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [LGT375](https://archive.org/details/Jovemidimedelete) | Jovem Idiota | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
-### Suvaco Soul (65)
+### Suvaco Soul (69)
 
 | Música | Artista | Licença |
 | --- | --- | --- |
@@ -388,8 +434,12 @@ O site é formado só por arquivos estáticos: abra `index.html` por um servidor
 | [Disco 3](https://freemusicarchive.org/music/magenta-six/dance-disco/disco-3/) | Magenta Six | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [Neo Soul](https://freemusicarchive.org/music/mr-smith/a-new-roar/neo-soul/) | Mr Smith | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [Skaffa Flute](https://freemusicarchive.org/music/Nangdo/Chrome/07_Skaffa_Flute/) | Nangdo | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Sábio Coração](https://archive.org/details/jamendo-115903) | Geovani Vilela | [CC BY 2.5 BR](https://creativecommons.org/licenses/by/2.5/br/) |
+| [Atitude, Reaja, Ação!](https://archive.org/details/jamendo-115903) | Geovani Vilela | [CC BY 2.5 BR](https://creativecommons.org/licenses/by/2.5/br/) |
+| [A Inspiração e Eu](https://archive.org/details/jamendo-115903) | Geovani Vilela | [CC BY 2.5 BR](https://creativecommons.org/licenses/by/2.5/br/) |
+| [Reggae de Amor à Ilha](https://archive.org/details/01-gean-bittencourt-reggae-de-amor-a-ilha-remasterizada) | Gean Bittencourt e Rariton Albano | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
-### Couvert FM (56)
+### Couvert FM (57)
 
 | Música | Artista | Licença |
 | --- | --- | --- |
@@ -449,8 +499,9 @@ O site é formado só por arquivos estáticos: abra `index.html` por um servidor
 | [Bossa Novocaine](https://freemusicarchive.org/music/ethos/deserted/bossa-novocaine/) | Ethos | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [Vibrant Life](https://freemusicarchive.org/music/Ketsa/upbeat-street/vibrant-life/) | Ketsa | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [Circles Round the Sun](https://freemusicarchive.org/music/mr-smith/streamliner/circles-round-the-sun/) | Mr Smith | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Nada](https://archive.org/details/jamendo-144517) | Marcello Correa e Castro | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 
-### Rádio Naftalina (9)
+### Rádio Naftalina (46)
 
 | Música | Artista | Licença |
 | --- | --- | --- |
@@ -463,3 +514,40 @@ O site é formado só por arquivos estáticos: abra `index.html` por um servidor
 | [Na Casa Branca da Serra](https://archive.org/details/xisto-bahia-isto-e-bom-1902) | Cadete | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
 | [Primeiro Amor](https://archive.org/details/xisto-bahia-isto-e-bom-1902) | Patápio Silva | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
 | [Casinha Pequenina](https://archive.org/details/o-gondoleiro-do-amor) | Mário Pinheiro | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
+| [A Mulher Perdida](https://archive.org/details/o-gondoleiro-do-amor) | Mário Pinheiro | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
+| [Acorda](https://archive.org/details/o-gondoleiro-do-amor) | Mário Pinheiro | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
+| [Casinha Bonitinha](https://archive.org/details/o-gondoleiro-do-amor) | Mário Pinheiro | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
+| [Franqueza Rude](https://archive.org/details/o-gondoleiro-do-amor) | Intérprete não identificado | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
+| [Iara](https://archive.org/details/o-gondoleiro-do-amor) | Banda da Casa Edison | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
+| [Minha Terra](https://archive.org/details/o-gondoleiro-do-amor) | Intérprete não identificado | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
+| [O Matuto](https://archive.org/details/o-gondoleiro-do-amor) | Mário Pinheiro | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
+| [Pela Porta de Detrás](https://archive.org/details/o-gondoleiro-do-amor) | Mário Pinheiro | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
+| [Pinica-Pau](https://archive.org/details/o-gondoleiro-do-amor) | Intérprete não identificado | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
+| [A Aurora Surge Brilhante](https://archive.org/details/xisto-bahia-isto-e-bom-1902) | Cadete | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
+| [Esmeralda](https://archive.org/details/xisto-bahia-isto-e-bom-1902) | Cadete | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
+| [Estrela d’Alva](https://archive.org/details/xisto-bahia-isto-e-bom-1902) | Cadete | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
+| [Manhã de Amor](https://archive.org/details/xisto-bahia-isto-e-bom-1902) | Senhorita Odette | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
+| [O Amor da Mulher](https://archive.org/details/xisto-bahia-isto-e-bom-1902) | Caramuru | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
+| [O Taco](https://archive.org/details/xisto-bahia-isto-e-bom-1902) | Bahiano | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
+| [Isto É Bom](https://archive.org/details/xisto-bahia-isto-e-bom-1902) | Eduardo das Neves | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
+| [Beijos](https://archive.org/details/clara-petraglia-a-mulata-xisto-bahia-e-mello-de-moraes-filho) | Senhorita Odette | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
+| [Bolim-Bolacho](https://archive.org/details/clara-petraglia-a-mulata-xisto-bahia-e-mello-de-moraes-filho) | Bahiano | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
+| [Os Mosquitos](https://archive.org/details/clara-petraglia-a-mulata-xisto-bahia-e-mello-de-moraes-filho) | Bahiano | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
+| [Preta Mina](https://archive.org/details/clara-petraglia-a-mulata-xisto-bahia-e-mello-de-moraes-filho) | Banda da Casa Edison | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
+| [Saudade e Argentina](https://archive.org/details/clara-petraglia-a-mulata-xisto-bahia-e-mello-de-moraes-filho) | Chiquinha Gonzaga ao piano | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
+| [Côrte na Roça](https://archive.org/details/clara-petraglia-a-mulata-xisto-bahia-e-mello-de-moraes-filho) | Senhorita Odette | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
+| [Casinha Pequenina](https://archive.org/details/clara-petraglia-a-mulata-xisto-bahia-e-mello-de-moraes-filho) | José Greid | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
+| [Preta Mina](https://archive.org/details/clara-petraglia-a-mulata-xisto-bahia-e-mello-de-moraes-filho) | Luiz de Oliveira | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
+| [Machuca](https://archive.org/details/clara-petraglia-a-mulata-xisto-bahia-e-mello-de-moraes-filho) | Risoleta | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
+| [Mulata Vaidosa](https://archive.org/details/clara-petraglia-a-mulata-xisto-bahia-e-mello-de-moraes-filho) | Mário Pinheiro | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
+| [A Abelha e a Flor](https://archive.org/details/clara-petraglia-a-mulata-xisto-bahia-e-mello-de-moraes-filho) | Mário Pinheiro | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
+| [Poesia e Amor](https://archive.org/details/clara-petraglia-a-mulata-xisto-bahia-e-mello-de-moraes-filho) | Senhorita Odette | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
+| [A Borboleta Gentil](https://archive.org/details/clara-petraglia-a-mulata-xisto-bahia-e-mello-de-moraes-filho) | Senhorita Odette | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
+| [A Baratinha](https://archive.org/details/BahianoABARATINHAMrioSSoJoJoRabeloGravaavoDe1917) | Bahiano | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
+| [Estás Melhor?](https://archive.org/details/estasmelhor1908) | Banda da Casa Edison | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
+| [Em Ti Pensando](https://archive.org/details/loc-jukebox-307157-em-ti-pensando) | Terceto Fitinhas da Cidade Nova | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
+| [Só por Ti, Minha Querida](https://archive.org/details/loc-jukebox-129246-s-por-ti-minha-querida) | Mário Pinheiro | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
+| [Noite Serena](https://archive.org/details/loc-jukebox-129204-noite-serena) | Mário Pinheiro | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
+| [Imitação de um Batuque Africano](https://archive.org/details/loc-jukebox-324371-imita-o-d-um-batuque-africano) | Cezar Nunes | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
+| [O Sarapicotico](https://archive.org/details/loc-jukebox-307162-o-sarapicotico) | La Bella Zazá e Salles Ribeiro | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |
+| [O Gondoleiro do Amor](https://archive.org/details/o-gondoleiro-do-amor) | Intérprete não identificado | [Domínio público](https://creativecommons.org/publicdomain/mark/1.0/) |

@@ -23,6 +23,7 @@ window.Chat=(()=>{
   if(m.nota){d.textContent=m.texto;return d}
   d.innerHTML=(m.eu?'':m.dona?logo(s.e):avatar(s.e,m.i))+'<div><b></b><p></p></div>';
   const b=d.querySelector('b'),p=d.querySelector('p');b.textContent=m.nome;
+  const meus=m.eu?['estreia']:m.dona?['locucao']:selosDe(s.e,m.i);if(meus.length)b.insertAdjacentHTML('afterbegin',selos(meus));
   if(m.dona){const l=document.createElement('em');l.textContent='Locução';b.append(l)}
   const h=document.createElement('time');h.textContent=m.hora;b.append(h);p.textContent=m.texto;return d;
  }

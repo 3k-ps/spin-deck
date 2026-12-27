@@ -22,10 +22,10 @@ function capaFaixa(e,item){
   `<path fill="${b}" d="M0 0h30v100H0z"/><g transform="translate(22 6) scale(.8)">${m}</g>`][i%4];
  return svg(`<path fill="${a}" d="M0 0h100v100H0z"/>${corpo}${rotulo(item.titulo,v)}`);
 }
-$('adart').innerHTML=svg('<path fill="#d9dbe3" d="M0 0h100v100H0z"/><circle cx="50" cy="50" r="22" fill="none" stroke="#777d8c"/><path stroke="#555b69" stroke-width="2" d="M38 46v8M44 39v22M50 33v34M56 41v18M62 46v8"/>');
 const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l12.500-7.500z"/></svg>',PAUSA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.500h4v15H6zM14 4.500h4v15h-4z"/></svg>';
 /* ---------- cards abaixo da vitrola ---------- */
-const capaAd=e=>svg(`<path fill="${e.pal[1]}" d="M0 0h100v100H0z"/><path fill="${e.pal[0]}" d="M20 42h12l22-16v44L32 54H20z"/><path fill="none" stroke="${e.pal[0]}" stroke-width="5" stroke-linecap="round" d="M64 38c5 5 5 15 0 20M73 30c10 10 10 26 0 36"/>`);
+/* cada comercial tem a própria capa de CD; um comercial de teste, sem capa, usa a genérica */
+const capaAd=(e,item)=>svg(capaCD((item&&item.arquivo)||e.comerciais[0][0])||`<path fill="${e.pal[1]}" d="M0 0h100v100H0z"/><path fill="${e.pal[0]}" d="M20 42h12l22-16v44L32 54H20z"/><path fill="none" stroke="${e.pal[0]}" stroke-width="5" stroke-linecap="round" d="M64 38c5 5 5 15 0 20M73 30c10 10 10 26 0 36"/>`);
 const ICONE={
  mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
  grade:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/>',
@@ -49,14 +49,32 @@ function avatar(e,i){
  const [a,b,c]=e.pal,f=[b,c,a][i%3],r=[c,a,b][i%3],escuro=['#242321','#4d2a12','#111216','#3a2f4a','#7a3b1c'][i%5],pele=PELE[(i+(i/5|0)*2+ESTACOES.indexOf(e))%5];
  return `<svg class="av" viewBox="0 0 100 100" aria-hidden="true"><path fill="${f}" d="M0 0h100v100H0z"/><path fill="${r}" d="M14 100c0-22 16-28 36-28s36 6 36 28z"/><path fill="${pele}" d="M43 62h14v14a7 7 0 0 1-14 0z"/><circle cx="50" cy="49" r="20" fill="${pele}"/><g fill="${escuro}">${CABELO[i%5]}</g><g fill="#111216"><circle cx="42" cy="51" r="2.200"/><circle cx="58" cy="51" r="2.200"/></g><path d="M44 60h12" stroke="#111216" stroke-width="2.200" stroke-linecap="round"/><g fill="none" stroke="#111216" stroke-width="2.500" stroke-linecap="round">${EXTRA[(i+(i/5|0)*3)%5]}</g></svg>`;
 }
-/* cinco recados à vista; o botão mostra os demais */
-let todosRecados=false;
-function poeRecados(e){
- const l=todosRecados?e.recados:e.recados.slice(0,5);
- $('recados').innerHTML=l.map(([u,q,t],i)=>`<li>${avatar(e,i)}<div><b>${esc(u)}</b><small>${esc(q)}</small><p>${esc(t)}</p></div></li>`).join('');
- $('maisRecados').textContent=todosRecados?'Mostrar menos':`Ver mais ${e.recados.length-5} recados`;
-}
-$('maisRecados').onclick=()=>{todosRecados=!todosRecados;poeRecados(ESTACOES[cur])};
+/* ---------- selos: a ideia é a dos chats de transmissão, com as honrarias que o Spin Deck pode pagar ---------- */
+const SELOS={
+ locucao:['No microfone','Tem a chave do estúdio e o único fone que funciona.|Passando no concurso. Ainda não abrimos concurso.','#e8402b','<path d="M8 1.500a2.700 2.700 0 0 0-2.700 2.700v3.600a2.700 2.700 0 0 0 5.400 0V4.200A2.700 2.700 0 0 0 8 1.500z"/><path fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" d="M3 7.800a5 5 0 0 0 10 0M8 12.800v2"/>'],
+ mod:['Moderação','Abaixa o volume dos outros, nunca o próprio.|Reclamando do volume três vezes no mesmo dia.','#1f7a5c','<path d="M8 1l6 2.200v4.300c0 3.700-2.400 6.200-6 7.500-3.600-1.300-6-3.800-6-7.500V3.200z"/><path stroke="var(--fundo,var(--s))" stroke-width="1.700" stroke-linecap="round" d="M5.300 7v2M8 5v6M10.700 7v2"/>'],
+ first:['First','Chegou antes da vinheta e faz questão de contar.|Acordando antes de quem apresenta.','#e98325','<path d="M9.900 1.500v13H6.700V5.700L4 7V4.200l3.700-2.700z"/>'],
+ demo:['Desde a fita demo','Ouvia a rádio quando ela ainda era ruim de propósito.|Guardando a fita. E achando onde tocar.','#6a4fc0','<path fill-rule="evenodd" d="M2.500 3h11A1.500 1.500 0 0 1 15 4.500v7a1.500 1.500 0 0 1-1.500 1.500h-11A1.500 1.500 0 0 1 1 11.500v-7A1.500 1.500 0 0 1 2.500 3zm2.300 3.200a1.800 1.800 0 1 0 0 3.600 1.800 1.800 0 0 0 0-3.600zm6.400 0a1.800 1.800 0 1 0 0 3.600 1.800 1.800 0 0 0 0-3.600z"/>'],
+ carne:['Carnê em dia','Pagou a assinatura. A assinatura não existe.|Pagando. Depois a gente explica.','#d13d7a','<path d="M8 1.200l2 4.400 4.800.5-3.600 3.200 1 4.700L8 11.600 3.800 14l1-4.700L1.200 6.100 6 5.600z"/>'],
+ vip:['VIP','Lugar marcado na antessala, ao lado do bebedouro.|Conhecendo alguém que conhece alguém.','#111216','<path fill="#f0bd4f" d="M1.500 4.500L5 7l3-5 3 5 3.500-2.500-1.300 8.500H2.800z"/>'],
+ coruja:['Turno da madrugada','Dorme de dia. Diz que é por escolha.|Mandando recado entre duas e cinco da manhã.','#2c4a9e','<path d="M9.500 1.300A6.900 6.900 0 1 0 14.700 10 5.900 5.900 0 0 1 9.500 1.300z"/>'],
+ pede:['Pede música','Pede sempre a mesma. A resposta também é a mesma.|Pedindo de novo.','#0f7fa8','<path d="M6 2.700l8-1.500v9.300a2.400 2.400 0 1 1-1.800-2.300V4.700L7.800 5.500v6.800A2.400 2.400 0 1 1 6 10z"/>'],
+ estreia:['Estreia','Primeira vez no chat. Seja gentil.|Escrevendo no chat. É o seu, aliás.','#4f9a55','<path d="M7.200 14.500V9.300C3.500 9.400 1.500 7 1.500 3.500 5 3.300 7.300 4.800 8 7.300c.6-3 2.900-4.800 6.500-4.800 0 4-2 6.500-5.700 6.600v5.400z"/>']};
+const DISTRIBUI=[['first'],['mod','demo'],['pede'],[],['vip','carne'],['coruja'],['carne'],['mod'],[],['demo','coruja'],['carne','pede'],['pede']];
+/* cada ouvinte tem sempre os mesmos selos, no recado e no chat; a distribuição muda de rádio para rádio */
+const selosDe=(e,i)=>DISTRIBUI[(i+ESTACOES.indexOf(e)*5)%DISTRIBUI.length];
+const iconeSelo=k=>`<i><svg viewBox="0 0 16 16" aria-hidden="true">${SELOS[k][3]}</svg></i>`;
+const selo=(k,nome)=>{const [t,d,c]=SELOS[k];return`<span class="selo${nome?' nome':''}" style="--s:${c}" title="${t}: ${d.split('|')[0]}"${nome?'':` role="img" aria-label="Selo: ${t}"`}>${iconeSelo(k)}${nome?`<span>${t}</span>`:''}</span>`};
+const selos=(l,nome)=>l.length?`<span class="selos">${l.map(k=>selo(k,nome)).join('')}</span>`:'';
+/* cinco recados à vista; os demais abrem em página própria */
+const recado=e=>([u,q,t],i)=>`<li>${avatar(e,i)}<div><div class="quem"><b>${esc(u)}</b>${selos(selosDe(e,i),true)}</div><small>${esc(q)}</small><p>${esc(t)}</p></div></li>`;
+function poeRecados(e){$('recados').innerHTML=e.recados.slice(0,5).map(recado(e)).join('');$('maisRecados').textContent=`Ver todos os ${e.recados.length} recados`}
+function abrePagina(titulo,html){$('ptitulo').textContent=titulo;$('pbody').innerHTML=html;if(!$('pagina').open)$('pagina').showModal();$('pbody').scrollTop=0}
+const topoPagina=(e,titulo,texto,dica='')=>`<div class="ptopo"><span class="avatar">${logo(e)}</span><div><h3>${esc(titulo)}</h3><p>${esc(texto)}</p>${dica?`<p>${esc(dica)}</p>`:''}</div></div>`;
+function pagRecados(){const e=ESTACOES[cur];
+ abrePagina('Recados dos ouvintes',topoPagina(e,e.name,`${e.recados.length} recados que chegaram à redação`)+`<ul class="pgrade" id="mural">${e.recados.map(recado(e)).join('')}</ul>`+
+  `<section class="colecao"><h3>Coleção de selos</h3><p>São ${Object.keys(SELOS).length}. Nenhum dá desconto.</p><ul>${Object.entries(SELOS).map(([k,[t,d,c]],i)=>{const [frase,como]=d.split('|');return`<li style="--s:${c}"><div class="figura"><span class="dot" aria-hidden="true">${String(i+1).padStart(2,'0')}</span>${iconeSelo(k)}</div><div class="texto"><b>${t}</b><p>${frase}</p><small><strong>Como se ganha</strong>${como}</small></div></li>`}).join('')}</ul></section>`)}
+$('maisRecados').onclick=pagRecados;
 function abaChat(sim){
  $('pChat').hidden=!sim;$('pRecados').hidden=sim;$('cChat').setAttribute('aria-pressed',sim);$('cRecados').setAttribute('aria-pressed',!sim);
  Chat.abre(sim);anim($(sim?'pChat':'pRecados'),12);
@@ -75,20 +93,30 @@ $('verFicha').onclick=()=>{const e=ESTACOES[cur],x=e.ficha,l=(i,t,c)=>`<div><dt>
  $('fbody').innerHTML=`<div class="fcapa">${cena(e).replace(/id="(\w+)"/g,'id="$1F"').replace(/url\(#(\w+)\)/g,'url(#$1F)').replace(/href="#(\w+)"/g,'href="#$1F"')}<span class="avatar">${logo(e)}</span><h3>${esc(e.name)}</h3><p class="freq">${esc(e.f)} FM · ${esc(e.genre)}</p><p>${esc(e.slogan)}</p></div>`+
   `<dl class="fcorpo"><div class="fhost">${retrato(e)}<div><small>No microfone</small><b>${esc(e.host)}</b><p>${esc(e.bio)}</p></div></div>`+l('estilo','Estilos',x.estilos.map(t=>`<span class="tag">${esc(t)}</span>`).join(''))+l('humor','Humor da casa',esc(e.mood))+l('hora','Melhor horário para ouvir',esc(x.hora))+l('povo','Quem escuta',esc(x.publico))+l('sede','Estúdio',esc(x.sede))+l('bula','Contraindicação',esc(x.bula))+'</dl>';
  $('ficha').showModal();$('fbody').scrollTop=0};
-/* "Nesta fita": a música atual e as próximas; o botão mostra a lista inteira */
-let tudo=false;
+/* "Nesta fita": a música atual e as próximas; a lista inteira abre em página própria */
 const tempoTotal=l=>{const m=Math.round(l.reduce((t,f)=>t+f.duracao,0)/60);return m<60?m+' min':Math.floor(m/60)+'h'+String(m%60).padStart(2,'0')};
+const daRadio=e=>FAIXAS.filter(f=>f.radio===e.id);
+const toca=item=>{modoVideo(false);item?Player.escolhe(item):Player.comercial()};
 function fita(e,item){
- const todas=FAIXAS.filter(f=>f.radio===e.id),lista=tudo?todas:[...(item.ad?[]:[item]),...Player.proximas.filter(f=>f!==item)].slice(0,5);
+ const todas=daRadio(e),lista=[...(item.ad?[]:[item]),...Player.proximas.filter(f=>f!==item)].slice(0,5);
  $('fitaInfo').textContent=`${todas.length} músicas · ${tempoTotal(todas)}`;
  $('tracks').innerHTML=lista.map(f=>`<button>${capaFaixa(e,f)}<span>${esc(f.titulo)}</span><small>${esc(f.artista)} · ${relogio(f.duracao)}</small></button>`).join('')+`<button>${capaAd(e)}<span>Intervalo</span><small>Comerciais da rádio</small></button>`;
- [...$('tracks').children].forEach((b,i)=>{b.item=lista[i];b.onclick=()=>{modoVideo(false);b.item?Player.escolhe(b.item):Player.comercial()}});
- $('verTudo').hidden=todas.length<6;$('verTudo').textContent=tudo?'Mostrar só as próximas':`Ver as ${todas.length} músicas`;$('verTudo').setAttribute('aria-expanded',tudo);
+ /* tocar num cartão abre a lista já com aquela faixa tocando; na que está no ar, só abre a lista */
+ [...$('tracks').children].forEach((b,i)=>{b.item=lista[i];b.onclick=()=>{const ja=b.classList.contains('sel');pagMusicas();if(!ja)toca(b.item);$('lista').querySelector('.sel')?.scrollIntoView({block:'center'})}});
+ $('verTudo').hidden=todas.length<6;$('verTudo').textContent=`Ver as ${todas.length} músicas`;
 }
-$('verTudo').onclick=()=>{tudo=!tudo;const t=Player.tela;fita(ESTACOES[t.k],t.item);marca(t.item)};
-function marca(item){[...$('tracks').children].forEach(b=>{const s=item.ad?!b.item:b.item===item;b.classList.toggle('sel',s);b.setAttribute('aria-pressed',s)})}
+function pagMusicas(){
+ const e=ESTACOES[cur],todas=daRadio(e),ondinha='<em aria-hidden="true"><i></i><i></i><i></i></em>';
+ abrePagina('Nesta fita',topoPagina(e,e.name,`${todas.length} músicas · ${tempoTotal(todas)} `,'Toque em uma música para ouvir. Ao fechar a página, a rádio volta ao vivo.')+
+  `<div class="pgrade" id="lista" style="--cor:${e.cor}">${todas.map(f=>`<button>${capaFaixa(e,f)}<span><b>${esc(f.titulo)}</b><small>${esc(f.artista)}</small></span>${ondinha}<time>${relogio(f.duracao)}</time></button>`).join('')}<button>${capaAd(e)}<span><b>Intervalo</b><small>Comerciais da rádio</small></span>${ondinha}</button></div>`);
+ [...$('lista').children].forEach((b,i)=>{b.item=todas[i];b.onclick=()=>b.classList.contains('sel')?alternar():toca(b.item)});marca(Player.tela.item);
+}
+$('verTudo').onclick=pagMusicas;
+/* a faixa escolhida vale enquanto a página está aberta */
+$('pagina').addEventListener('close',()=>{if(Player.aoVivo())avisa('De volta ao vivo')});
+function marca(item){document.querySelectorAll('#tracks>button,#lista>button').forEach(b=>{const s=item.ad?!b.item:b.item===item;b.classList.toggle('sel',s);b.setAttribute('aria-pressed',s)})}
 /* ---------- comandos ---------- */
-const noAr=()=>Player.tela.tocando,tocar=()=>Player.toca(),alternar=()=>Player.alterna(),avancar=()=>Player.proxima();
+const noAr=()=>Player.tela.tocando,tocar=()=>Player.toca(),alternar=()=>Player.alterna();
 /* ---------- pintura ---------- */
 /* o spin mostra 5 posições: com menos de 6 rádios, cada uma aparece em mais de uma vaga da roda */
 const VAGAS=N*Math.ceil(6/N);
@@ -104,7 +132,7 @@ function poeDisco(){
  if(discoRadio!==t.k){$('cena').innerHTML=cena(e);anim($('cena'),0);if(ad)$('label').innerHTML=capaRadio(e)}
  discoRadio=t.k;$('tvLogo').innerHTML=logo(e);$('tvCores').innerHTML=e.espectro.map(c=>`<i style="background:${c}"></i>`).join('');
  if(!ad){$('art').innerHTML=capaFaixa(e,t.item);$('label').innerHTML=t.item.capa?capaRadio(e):capaFaixa(e,t.item);if(!document.body.classList.contains('troca'))anim($('art'),14)}
- $('adart').style.opacity=ad?1:0;
+ if(ad)$('adart').innerHTML=capaAd(e,t.item);$('adart').style.opacity=ad?1:0;
 }
 async function trocaDisco(){
  viraDisco=true;
@@ -134,10 +162,10 @@ function pinta(msg=''){
  const chave=cur+'|'+t.item.arquivo;
  if(chave!==visto){visto=chave;
   if(discoRadio!==cur&&discoRadio>=0)trocaDisco();else if(!viraDisco)poeDisco();
-  $('title').textContent=t.item.titulo;$('sub').textContent=t.item.artista;anim($('title'),10);
+  $('title').textContent=t.item.titulo;$('sub').textContent=t.item.artista;poeVoto(t.item);anim($('title'),10);
  }
- if(cur!==vistaRadio){vistaRadio=cur;todosRecados=false;$('cdisc').innerHTML=logo(e);$('console').style.setProperty('--cor',e.cor);$('cname').textContent=e.name;$('cmeta').textContent=e.genre;tudo=false;cards(e);anim($('cname'),20,60);anim($('cmeta'),14,120)}
- if(!tudo&&chave!==fitaVista||fitaVista.split('|')[0]!==String(cur)){fita(e,t.item)}fitaVista=chave;
+ if(cur!==vistaRadio){vistaRadio=cur;$('cdisc').innerHTML=logo(e);$('console').style.setProperty('--cor',e.cor);$('cname').textContent=e.name;$('cmeta').textContent=e.genre;cards(e);poeRodape();anim($('cname'),20,60);anim($('cmeta'),14,120)}
+ if(chave!==fitaVista)fita(e,t.item);fitaVista=chave;
  pedeRitmo(Player.proximas[0]);marca(t.item);if(window.Chat)Chat.segue(cur,chave);
  const r=Player.falta;$('inext').textContent=ad?'No ar: intervalo comercial':r?`Comercial em ${r} ${r===1?'música':'músicas'}`:'Comercial logo depois desta música';
  if('mediaSession'in navigator&&on){
@@ -152,7 +180,7 @@ function capaImagem(e,item){
  if(capas.size>12)capas.delete(capas.keys().next().value);
  capas.set(k,'');const im=new Image(),c=document.createElement('canvas');c.width=c.height=512;
  im.onload=()=>{c.getContext('2d').drawImage(im,0,0,512,512);capas.set(k,c.toDataURL('image/png'));const t=Player.tela;if(t.tocando&&t.item===item)bloqueio(e,item)};
- im.src=item.capa||'data:image/svg+xml,'+encodeURIComponent((item.ad?capaAd(e):capaFaixa(e,item)).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" '));
+ im.src=item.capa||'data:image/svg+xml,'+encodeURIComponent((item.ad?capaAd(e,item):capaFaixa(e,item)).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" '));
  return'';
 }
 function bloqueio(e,item){
@@ -160,8 +188,22 @@ function bloqueio(e,item){
  if(k===noBloqueio)return;noBloqueio=k;
  navigator.mediaSession.metadata=new MediaMetadata({title:item.titulo,artist:item.artista,album:e.name,artwork:img?[{src:img,sizes:'512x512',type:'image/png'}]:[]});
 }
-if('mediaSession'in navigator){navigator.mediaSession.setActionHandler('play',tocar);navigator.mediaSession.setActionHandler('pause',()=>Player.pausa());navigator.mediaSession.setActionHandler('nexttrack',avancar)}
+if('mediaSession'in navigator){navigator.mediaSession.setActionHandler('play',tocar);navigator.mediaSession.setActionHandler('pause',()=>Player.pausa());}
 $('play').onclick=alternar;
+/* ---------- gostei e não gostei ----------
+   Só visual por enquanto: o voto vale para esta visita, volta marcado quando a música volta e não é enviado a ninguém. */
+const votos=new Map(),botoesVoto=[...document.querySelectorAll('[data-voto]')];
+const MAO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 10.500h3.700v10H2.500z"/><path d="M6.200 11.200l4.200-7.900c.3-.6.8-.9 1.400-.8 1.400.2 2.300 1.500 2.100 2.900l-.6 4.100h5.600c1.500 0 2.600 1.400 2.200 2.900l-1.700 6.200c-.3 1.100-1.300 1.900-2.400 1.900H9.500c-1.300 0-2.300-.6-3.300-1.300"/></svg>';
+botoesVoto.forEach(b=>{b.innerHTML=MAO;b.onclick=()=>{
+ const item=Player.tela.item,v=b.dataset.voto;if(item.ad)return;
+ const novo=votos.get(item.arquivo)!==v;novo?votos.set(item.arquivo,v):votos.delete(item.arquivo);poeVoto(item);
+ if(!novo||semMov.matches)return;
+ const m=b.firstChild,y=v==='sim'?'':' scaleY(-1)';
+ m.animate(v==='sim'?[{transform:'none'},{transform:'rotate(-22deg) scale(1.3)',offset:.35},{transform:'rotate(6deg) scale(.95)',offset:.7},{transform:'none'}]:[{transform:'none'+y},{transform:'translateY(5px) rotate(14deg)'+y,offset:.35},{transform:'translateY(-1px) rotate(-4deg)'+y,offset:.7},{transform:'none'+y}].map(k=>({...k,transform:k.transform.replace('none ','')})),{duration:520,easing:'ease-out'});
+ if(v==='sim')ESTACOES[cur].espectro.concat(ESTACOES[cur].espectro).forEach((c,i,l)=>{const p=document.createElement('i'),a=i/l.length*2*Math.PI-1.2;p.style.background=c;b.append(p);
+  p.animate([{transform:'scale(.4)',opacity:1,easing:'cubic-bezier(.16,1,.3,1)'},{transform:`translate(${Math.cos(a)*40}px,${Math.sin(a)*40}px) scale(1)`,opacity:1,offset:.6},{transform:`translate(${Math.cos(a)*48}px,${Math.sin(a)*48}px) scale(0)`,opacity:0}],{duration:750}).onfinish=()=>p.remove()});
+}});
+function poeVoto(item){$('voto').classList.toggle('ad',!!item.ad);botoesVoto.forEach(b=>{b.disabled=!!item.ad;b.setAttribute('aria-pressed',!item.ad&&votos.get(item.arquivo)===b.dataset.voto)})}
 /* ---------- vitrola ou vídeo ----------
    O vídeo ainda está em desenvolvimento: mostra um aviso no lugar da vitrola e a rádio segue tocando. */
 let video=false;
@@ -181,16 +223,39 @@ $('mVideo').onclick=()=>modoVideo(true);$('mAudio').onclick=()=>modoVideo(false)
  pista.onpointerup=pista.onpointercancel=solta;pista.ondragstart=e=>e.preventDefault()}
 /* ---------- janelas ---------- */
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
-document.querySelectorAll('#credits,#lab').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
+document.querySelectorAll('#lab').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
 /* a faixa do sistema acompanha a tela que está aberta */
-const faixa=document.querySelector('meta[name=theme-color]'),pintaFaixa=()=>{faixa.content=$('tuner').open&&innerWidth<=500?'#f3f6fd':$('ficha').open||$('cheia').open&&innerWidth<=768?'#F9FAFC':'#E5E6F3'};
-['tuner','ficha','cheia'].forEach(i=>new MutationObserver(pintaFaixa).observe($(i),{attributeFilter:['open']}));
+const faixa=document.querySelector('meta[name=theme-color]'),pintaFaixa=()=>{faixa.content=$('tuner').open&&innerWidth<=500?'#f3f6fd':document.querySelector('.pag[open]')||$('cheia').open&&innerWidth<=768?'#F9FAFC':'#E5E6F3'};
+['tuner','ficha','credits','pagina','cheia'].forEach(i=>new MutationObserver(pintaFaixa).observe($(i),{attributeFilter:['open']}));
 $('openCredits').onclick=()=>{
- const daRadio=e=>FAIXAS.filter(f=>f.radio===e.id);
  $('cbody').innerHTML='<p>Todas as músicas têm licença livre. Os arquivos foram convertidos para AAC e tiveram o volume e o silêncio das pontas ajustados, com fade no começo e no fim. As capas são ilustrações da própria rádio. Rádios, locutores, anunciantes e recados de ouvintes são fictícios.</p>'+
   ESTACOES.map(e=>`<details><summary>${e.name}<small>${daRadio(e).length} músicas · ${tempoTotal(daRadio(e))}</small></summary><ul>${daRadio(e).map(f=>`<li><b>${esc(f.titulo)}</b><small>${esc(f.artista)} · ${relogio(f.duracao)}</small><div><a href="${esc(f.link)}" target="_blank" rel="noopener">Página da música</a><a href="${esc(f.licencaUrl)}" target="_blank" rel="noopener">Licença ${esc(f.licenca)}</a></div></li>`).join('')}</ul></details>`).join('')+
   `<h3>Comerciais</h3><p>Anunciantes fictícios, com vozes sintéticas em português do Brasil. O fundo musical dos comerciais novos usa trechos, com volume reduzido, de músicas creditadas acima: Chillin Hard e Dream Culture (Kevin MacLeod), Green Leaves e Nice And Easy (Jason Shaw), No.02 (Room For A Ghost), One Knife (Every Now and Every Then), Neon Laser Horizon, Ethernight Club e Dances and Dames (Kevin MacLeod), Good Kids Inst e Phases (HoliznaRAPS), Steak Fingers (C. Scott), Fender Funk, Chi Town Funk (Mr Smith), Sunny Side Groove (Veslair music), Take Four, Cool Struttin’ (Geoff Harvey - Purple Planet Music), DarxieLand, Vivacity e In Your Arms (Kevin MacLeod).</p><ul>${VOZES.map(v=>`<li><b>${esc(v.radio)}</b><small>${esc(v.voz)}</small><div>${v.links.map(l=>`<a href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])}</a>`).join('')}</div></li>`).join('')}</ul>`;
- $('credits').showModal()};
+ $('credits').showModal();$('cbody').parentNode.scrollTop=0};
+/* ---------- rodapé ---------- */
+/* para ligar uma rede, basta preencher o endereço: sem ele, o botão avisa que o perfil ainda vem */
+const REDES=[
+ ['Instagram','','<g fill="none" stroke="currentColor" stroke-width="2"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17" cy="7" r="1.300"/>'],
+ ['TikTok','','<path d="M16 2.500c.3 2.700 1.900 4.400 4.500 4.600v3.300a8 8 0 0 1-4.500-1.400v6.300a6.200 6.200 0 1 1-6.200-6.200l1 .1v3.500a2.800 2.800 0 1 0 1.900 2.600V2.500z"/>'],
+ ['YouTube','','<path fill-rule="evenodd" d="M21.800 7.300a2.700 2.700 0 0 0-1.900-1.900C18.200 5 12 5 12 5s-6.200 0-7.900.4a2.700 2.700 0 0 0-1.900 1.900C1.800 9 1.800 12 1.800 12s0 3 .4 4.700c.2 1 1 1.700 1.900 1.900 1.700.4 7.900.4 7.900.4s6.200 0 7.900-.4a2.700 2.700 0 0 0 1.900-1.900c.4-1.700.4-4.700.4-4.700s0-3-.4-4.700zM10 15.200V8.800l5.400 3.200z"/>'],
+ ['GitHub','https://github.com/3k-ps/spin-deck','<path d="M12 2a10 10 0 0 0-3.200 19.500c.5.100.7-.2.7-.500v-1.700c-2.800.6-3.400-1.300-3.400-1.300-.5-1.200-1.100-1.500-1.100-1.500-.9-.6.100-.6.100-.6 1 .1 1.500 1 1.500 1 .9 1.500 2.400 1.100 2.900.8.100-.6.400-1.100.6-1.300-2.200-.3-4.600-1.100-4.600-5a4 4 0 0 1 1-2.700c-.1-.3-.4-1.300.1-2.700 0 0 .8-.3 2.700 1a9.500 9.500 0 0 1 5 0c1.900-1.300 2.700-1 2.700-1 .5 1.400.2 2.400.1 2.700a4 4 0 0 1 1 2.700c0 3.900-2.300 4.700-4.600 5 .4.300.7.900.7 1.900v2.800c0 .3.200.6.700.500A10 10 0 0 0 12 2z"/>']];
+$('redes').innerHTML=REDES.map(([n,u,i])=>{const s=`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${i}</svg>`;return`<li>${u?`<a href="${u}" target="_blank" rel="noopener" aria-label="${n}" title="${n}">${s}</a>`:`<button data-rede="${n}" aria-label="${n}, em breve" title="${n}, em breve">${s}</button>`}</li>`}).join('');
+let avisoFim=0;
+function avisa(texto){$('aviso').textContent=texto;$('aviso').classList.add('ver');clearTimeout(avisoFim);avisoFim=setTimeout(()=>$('aviso').classList.remove('ver'),2800)}
+$('redes').onclick=e=>{const b=e.target.closest('[data-rede]');if(b)avisa(`O ${b.dataset.rede} do Spin Deck chega em breve.`)};
+$('rRadios').innerHTML=ESTACOES.map((e,i)=>`<li><button data-radio="${i}"><i style="--c:${e.cor}"></i>${esc(e.name)}</button></li>`).join('');
+function poeRodape(){document.querySelectorAll('[data-radio]').forEach(b=>+b.dataset.radio===cur?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))}
+const sobe=()=>scrollTo({top:0,behavior:semMov.matches?'auto':'smooth'});
+$('rRadios').onclick=e=>{const b=e.target.closest('[data-radio]');if(!b)return;const k=+b.dataset.radio;if(k!==cur)Player.sintoniza(k);if(!noAr())tocar();sobe()};
+$('aoTopo').onclick=sobe;
+const TEXTOS={
+ sobre:['Sobre o projeto',()=>`<p>O Spin Deck é uma rádio online de humor. São ${N} estações com nome, locutor, grade, ouvintes e anunciantes inventados, e ${FAIXAS.length} músicas que existem mesmo, feitas por artistas que liberaram o uso.</p><p>Gire o spin, pare numa estação e deixe tocando. A programação segue o relógio: você entra no meio do que está no ar, e quem sintoniza a mesma estação na mesma hora ouve a mesma música. De tempos em tempos entra um comercial. Não adianta procurar o produto.</p><h3>O que é de verdade</h3><p>As músicas, os artistas e as licenças. Tudo está listado nos créditos, com o endereço de cada faixa.</p><h3>O que é de mentira</h3><p>O resto. As estações, os locutores, as marcas dos comerciais, os recados e as conversas do chat foram escritos para o projeto. Qualquer semelhança com uma rádio real é coincidência ou falta de verba.</p>`],
+ licencas:['Licenças das músicas',()=>{const l={};FAIXAS.forEach(f=>(l[f.licenca]||=[0,f.licencaUrl])[0]++);return`<p>Só entram músicas em domínio público ou com licença que permite tocar, adaptar e compartilhar, desde que o artista receba o crédito.</p><p>Cada arquivo foi convertido e teve o volume, o silêncio das pontas e o fade ajustados.</p><h3>O que toca hoje</h3><ul class="lics">${Object.entries(l).sort((a,b)=>b[1][0]-a[1][0]).map(([n,[q,u]])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a><span>${q} ${q===1?'música':'músicas'}</span></li>`).join('')}</ul><h3>Sua música está aqui?</h3><p>Se algum crédito estiver errado ou se você preferir que a faixa saia do ar, abra um aviso na <a href="https://github.com/3k-ps/spin-deck/issues" target="_blank" rel="noopener">página do projeto no GitHub</a>.</p>`}],
+ privacidade:['Privacidade',()=>'<p>O Spin Deck não pede cadastro e não tem anúncios de verdade nem contador de visitas próprio.</p><h3>O chat</h3><p>É uma simulação. O que você escreve fica só na sua tela e some quando a página é fechada. Ninguém recebe.</p><h3>O que fica no aparelho</h3><p>Só o estilo de onda que você escolheu no player, para ele voltar igual na próxima visita.</p><h3>Quem mais participa</h3><p>As letras do site vêm do Google Fonts, e a página fica em um serviço de hospedagem. Como em qualquer site, esses serviços recebem o endereço de internet do seu aparelho para entregar os arquivos.</p>']};
+document.querySelector('footer').addEventListener('click',ev=>{const k=ev.target.closest('[data-ir]')?.dataset.ir;if(!k)return;
+ if(k==='musicas')pagMusicas();else if(k==='recados')pagRecados();else if(k==='ficha')$('verFicha').click();
+ else if(k==='chat'){abaChat(true);$('comunidade').scrollIntoView({behavior:semMov.matches?'auto':'smooth',block:'center'})}
+ else{const [t,f]=TEXTOS[k];abrePagina(t,`<div class="ptexto">${f()}</div>`)}});
 /* ---------- volume e timer ---------- */
 let vol=.3,mudo=false;
 /* o iPhone não deixa a página mudar o volume: ali fica só o botão de mudo, e o volume é o do aparelho */
@@ -271,7 +336,6 @@ addEventListener('keydown',e=>{
  if(dir){e.preventDefault();e.target===sl?volume(vol+(k=='ArrowUp'||k=='ArrowRight'?.05:-.05)):Player.sintoniza(mod(cur+dir))}
  else if(k>='1'&&k<=String(N))Player.sintoniza(+k-1);
  else if(k==' '&&!e.target.closest('button')){e.preventDefault();if(!e.repeat)alternar()}
- else if(k.toLowerCase()=='n')avancar();
  else if(k.toLowerCase()=='m')volume(vol,!mudo);
  else if(k=='L'&&e.shiftKey)abreLab();
 });
@@ -322,7 +386,7 @@ function desenha(alturas,t,dt){
 function quadro(t){
  const dt=Math.min(.05,(t-antes)/1000);antes=t;const x=Player.tela,on=x.tocando&&!x.carregando;
  {const gira=on&&!semMov.matches&&!document.body.classList.contains('troca');vel+=((gira?200:0)-vel)*Math.min(1,dt*(gira?2.5:on?5:1.4))}ang=(ang+vel*dt)%360;
- $('vinyl').style.transform=`rotate(${ang}deg)`;$('sheen').style.transform=`rotate(${Math.sin(ang*Math.PI/180)*7}deg)`;
+ $('vinyl').style.transform=`rotate(${ang}deg)`;$('pontos').style.transform=`rotate(${ang}deg)`;$('sheen').style.transform=`rotate(${Math.sin(ang*Math.PI/180)*7}deg)`;
  rolos.forEach(r=>r.style.transform=`rotate(${ang}deg)`);
  leRitmo(x,on,t);
  {const g=media(0,4);brilho+=((on?.1+g*.3:0)-brilho)*Math.min(1,dt*(on&&g*.3+.1>brilho?12:3));$('luz').style.opacity=brilho.toFixed(3);$('luz').style.transform=semMov.matches?'':`scale(${(.92+brilho*.4).toFixed(3)})`}
@@ -330,8 +394,8 @@ function quadro(t){
  const alturas=barras.map((el,i)=>{const d=Math.floor(Math.abs(i-17.5))*11/17,b=d|0,v=faixas[b]+(faixas[Math.min(11,b+1)]-faixas[b])*(d-b);return Math.min(1,Math.max(.08,v**.85*(1.05-.3*Math.sin(i*2.4)**2)))});
  if(onda<2)barras.forEach((el,i)=>{const a=onda?(2*Math.round(alturas[i]*5)+1)/11:alturas[i];el.style.clipPath=`inset(${50-50*a}% 0 round ${onda?0:9}px)`});else desenha(alturas,t,dt);
  if(!x.tocando||!x.carregando)esperando=t;$('play').classList.toggle('espera',t-esperando>350);
- $('now').textContent=relogio(x.tempo);$('total').textContent=relogio(x.duracao);$('bar').style.width=(x.duracao?Math.min(100,x.tempo/x.duracao*100):0)+'%';
- if($('lab').open){const r=Player.lab.resumo;$('lmsg').textContent=`${ESTACOES[cur].name}: ${r.desdeAd} de ${r.proxAd} músicas até o comercial. Carregados: ${r.decks.filter(Boolean).map(a=>a.split('/').pop()).join(' e ')||'nenhum'}.`}
+ $('now').textContent=relogio(x.tempo);$('total').textContent=relogio(x.duracao);{const p=x.duracao?Math.min(1,x.tempo/x.duracao):0;$('bar').style.width=p*100+'%';$('arm').style.setProperty('--sulco',p.toFixed(3))}
+ if($('lab').open){const r=Player.lab.resumo;$('lmsg').textContent=`${ESTACOES[cur].name}: comercial em ${r.falta} músicas, ${r.atraso.toFixed(1)} s atrás da programação. Carregados: ${r.decks.filter(Boolean).map(a=>a.split('/').pop()).join(' e ')||'nenhum'}.`}
  requestAnimationFrame(quadro);
 }
 /* ---------- ao abrir: uma rádio sorteada já entra no ar ---------- */
